@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">آینا</string>
+    <string name="capture_channel_name">ثبت صفحه</string>
+    <string name="capture_channel_description">تا وقتی ثبت صفحه روشن است نمایش داده می‌شود.</string>
+    <string name="capture_notification_title">ثبت صفحه روشن است</string>
+    <string name="capture_notification_text">تصویرهایی از صفحه روی همین دستگاه ذخیره می‌شود.</string>
+    <string name="capture_notification_stop">توقف</string>
+</resources>

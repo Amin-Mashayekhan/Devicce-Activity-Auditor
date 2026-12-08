@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "about": "The stored name of a capture: cap1_<utcMillis>_<w>x<h>_q<quality>_s<scale>_b<bytes>.<ext>. The Dart codec and the Kotlin writer must agree on every case here. Never edit a case to make a test pass.",
+  "valid": [
+    {
+      "name": "cap1_1800000000000_648x1440_q65_s60_b90000.webp",
+      "takenAtMs": 1800000000000,
+      "width": 648,
+      "height": 1440,
+      "quality": 65,
+      "scalePercent": 60,
+      "bytes": 90000,
+      "extension": "webp"
+    },
+    {
+      "name": "cap1_1800000000001_1920x1080_q80_s100_b245760.jpg",
+      "takenAtMs": 1800000000001,
+      "width": 1920,
+      "height": 1080,
+      "quality": 80,
+      "scalePercent": 100,
+      "bytes": 245760,
+      "extension": "jpg"
+    },
+    {
+      "name": "cap1_5_1x1_q10_s25_b0.png",
+      "takenAtMs": 5,
+      "width": 1,
+      "height": 1,
+      "quality": 10,
+      "scalePercent": 25,
+      "bytes": 0,
+      "extension": "png"
+    }
+  ],
+  "invalid": [
+    "",
+    "notes.txt",
+    "cap1_1800000000000_648x1440_q65_s60_b90000.webp.tmp",
+    ".cap1_1800000000000_648x1440_q65_s60_b90000.webp",
+    "cap2_1800000000000_648x1440_q65_s60_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s60.webp",
+    "cap1_1800000000000_648x1440_q65_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s60_b90000.gif",
+    "cap1_1800000000000_0x1440_q65_s60_b90000.webp",
+    "cap1_1800000000000_648x1440_q0_s60_b90000.webp",
+    "cap1_1800000000000_648x1440_q101_s60_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s0_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s101_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s60_b-1.webp",
+    "cap1_-5_648x1440_q65_s60_b90000.webp",
+    "CAP1_1800000000000_648x1440_q65_s60_b90000.webp",
+    "cap1_1800000000000_648x1440_q65_s60_b90000.webp "
+  ]
+}

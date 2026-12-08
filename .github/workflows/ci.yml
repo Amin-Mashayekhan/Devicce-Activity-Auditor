@@ -1,0 +1,145 @@
+# Checks every push and pull request: formatting, static analysis, all test
+# suites, and a build for each platform the app targets.
+#
+# The Flutter version is pinned; raise it here and in docs/PROGRESS.md
+# together. No job has secrets and none publishes anything: signing and
+# releasing are done by the owner (docs/owner-tasks.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+
+jobs:
+  check:
+    name: format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generated texts are up to date
+        working-directory: packages/auditor_lib
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/gen
+      - name: Format
+        run: >
+          dart format --output=none --set-exit-if-changed
+          app/lib app/test app/integration_test
+          packages/auditor_core/lib packages/auditor_core/test
+          packages/auditor_lib/lib packages/auditor_lib/test
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Core tests
+        working-directory: packages/auditor_core
+        run: dart test
+      - name: Library tests
+        working-directory: packages/auditor_lib
+        run: flutter test
+      - name: App tests
+        working-directory: app
+        run: flutter test
+
+  android:
+    name: android build and native tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build
+        working-directory: app
+        run: flutter build apk --debug
+      - name: Kotlin rule tests (shared reference cases)
+        working-directory: app/android
+        run: bash ./gradlew :app:testDebugUnitTest
+
+  web:
+    name: web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - working-directory: app
+        run: flutter build web --no-web-resources-cdn
+
+  linux:
+    name: linux build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - working-directory: app
+        run: flutter build linux
+
+  macos:
+    name: macos build
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - working-directory: app
+        run: flutter build macos
+
+  windows:
+    name: windows build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - working-directory: app
+        run: flutter build windows

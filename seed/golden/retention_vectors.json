@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "about": "Reference cases for the retention rule. Written by hand from the rule's wording before the code existed. Read by the Dart test (packages/auditor_core/test/retention_golden_test.dart) and by the Kotlin test of the Android sweeper, so both implementations answer the same way. Never edit a case to make a test pass. Each file is a stored name; its size is the number after '_b'. 'nowMs' 1800000000000 is 2027-01-15T08:00:00Z; one day is 86400000 ms.",
+  "cases": [
+    {
+      "name": "nothing stored",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": null,
+      "files": [],
+      "delete": []
+    },
+    {
+      "name": "older than the window goes, the rest stays",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": null,
+      "files": [
+        "cap1_1799308800000_648x1440_q65_s60_b90000.webp",
+        "cap1_1799481600000_648x1440_q65_s60_b90000.webp",
+        "cap1_1799996400000_648x1440_q65_s60_b90000.webp"
+      ],
+      "delete": ["cap1_1799308800000_648x1440_q65_s60_b90000.webp"]
+    },
+    {
+      "name": "exactly as old as the window is kept, one millisecond older goes",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": null,
+      "files": [
+        "cap1_1799395199999_648x1440_q65_s60_b1.webp",
+        "cap1_1799395200000_648x1440_q65_s60_b1.webp"
+      ],
+      "delete": ["cap1_1799395199999_648x1440_q65_s60_b1.webp"]
+    },
+    {
+      "name": "dated after now (clock was set back): not expired by age",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 86400000,
+      "maxTotalBytes": null,
+      "files": ["cap1_1800086400000_648x1440_q65_s60_b500.webp"],
+      "delete": []
+    },
+    {
+      "name": "over the cap: oldest go until it fits",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": 250,
+      "files": [
+        "cap1_1799913600000_648x1440_q65_s60_b100.webp",
+        "cap1_1799740800000_648x1440_q65_s60_b100.webp",
+        "cap1_1799827200000_648x1440_q65_s60_b100.webp"
+      ],
+      "delete": ["cap1_1799740800000_648x1440_q65_s60_b100.webp"]
+    },
+    {
+      "name": "exactly at the cap: nothing goes",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": 300,
+      "files": [
+        "cap1_1799740800000_648x1440_q65_s60_b100.webp",
+        "cap1_1799827200000_648x1440_q65_s60_b100.webp",
+        "cap1_1799913600000_648x1440_q65_s60_b100.webp"
+      ],
+      "delete": []
+    },
+    {
+      "name": "age first, then the cap on what is left",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 172800000,
+      "maxTotalBytes": 150,
+      "files": [
+        "cap1_1799740800000_648x1440_q65_s60_b100.webp",
+        "cap1_1799870400000_648x1440_q65_s60_b100.webp",
+        "cap1_1799996400000_648x1440_q65_s60_b100.webp"
+      ],
+      "delete": [
+        "cap1_1799740800000_648x1440_q65_s60_b100.webp",
+        "cap1_1799870400000_648x1440_q65_s60_b100.webp"
+      ]
+    },
+    {
+      "name": "cap smaller than a single capture: everything goes",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": 50,
+      "files": [
+        "cap1_1799913600000_648x1440_q65_s60_b100.webp",
+        "cap1_1799996400000_648x1440_q65_s60_b100.webp"
+      ],
+      "delete": [
+        "cap1_1799913600000_648x1440_q65_s60_b100.webp",
+        "cap1_1799996400000_648x1440_q65_s60_b100.webp"
+      ]
+    },
+    {
+      "name": "same instant: the name decides which is older",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 604800000,
+      "maxTotalBytes": 100,
+      "files": [
+        "cap1_1799913600000_540x1200_q65_s50_b100.webp",
+        "cap1_1799913600000_1080x2400_q65_s100_b100.webp"
+      ],
+      "delete": ["cap1_1799913600000_1080x2400_q65_s100_b100.webp"]
+    },
+    {
+      "name": "files that are not captures are never touched",
+      "nowMs": 1800000000000,
+      "maxAgeMs": 86400000,
+      "maxTotalBytes": 10,
+      "files": [
+        "cap1_1799308800000_648x1440_q65_s60_b100.webp.tmp",
+        "cap2_1799308800000_648x1440_q65_s60_b100.webp",
+        "notes.txt",
+        "cap1_1799308800000_648x1440_q65_s60_b100.webp"
+      ],
+      "delete": ["cap1_1799308800000_648x1440_q65_s60_b100.webp"]
+    }
+  ]
+}

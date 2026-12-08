@@ -1,0 +1,29 @@
+name: device_auditor
+description: >-
+  Ayna - the thin runner. Builds the services of the
+  platform it runs on and hands them to auditor_lib.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  auditor_core:
+  auditor_lib:
+  flutter:
+    sdk: flutter
+  idb_shim: ^2.11.4
+  image: ^4.13.1
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  web: ^1.1.2
+dev_dependencies:
+  flutter_riverpod: ^3.5.0
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true

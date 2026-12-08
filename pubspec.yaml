@@ -1,0 +1,11 @@
+name: device_auditor_workspace
+description: Workspace root for Ayna. Holds no code of its own.
+publish_to: none
+
+environment:
+  sdk: ^3.13.7
+
+workspace:
+  - app
+  - packages/auditor_core
+  - packages/auditor_lib

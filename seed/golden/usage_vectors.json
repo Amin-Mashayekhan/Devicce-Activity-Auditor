@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "about": "Reference cases for turning the raw usage log into sessions. Written by hand from the rules before the code existed. All times are milliseconds relative to the start of the window (windowStartMs 1800000000000); the window is 24 hours (86400000 ms) long. 'mergeGapMs' is 2000 in every case. Never edit a case to make a test pass.",
+  "windowStartMs": 1800000000000,
+  "windowLengthMs": 86400000,
+  "cases": [
+    {
+      "name": "empty log",
+      "nowOffsetMs": 100000,
+      "events": [],
+      "sessions": [],
+      "totals": []
+    },
+    {
+      "name": "two apps, each opened and left",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 1000, "type": "foreground", "app": "a"},
+        {"t": 61000, "type": "background", "app": "a"},
+        {"t": 65000, "type": "foreground", "app": "b"},
+        {"t": 125000, "type": "background", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 1000, "end": 61000, "ongoing": false},
+        {"app": "b", "start": 65000, "end": 125000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 60000, "sessions": 1},
+        {"app": "b", "totalMs": 60000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "same events in a shuffled order",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 125000, "type": "background", "app": "b"},
+        {"t": 1000, "type": "foreground", "app": "a"},
+        {"t": 65000, "type": "foreground", "app": "b"},
+        {"t": 61000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 1000, "end": 61000, "ongoing": false},
+        {"app": "b", "start": 65000, "end": 125000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 60000, "sessions": 1},
+        {"app": "b", "totalMs": 60000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "a second app coming forward ends the first one's session",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 30000, "type": "foreground", "app": "b"},
+        {"t": 50000, "type": "background", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 30000, "ongoing": false},
+        {"app": "b", "start": 30000, "end": 50000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 30000, "sessions": 1},
+        {"app": "b", "totalMs": 20000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "a late 'left the front' for an app no longer in front is ignored",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 10000, "type": "foreground", "app": "b"},
+        {"t": 10050, "type": "background", "app": "a"},
+        {"t": 20000, "type": "background", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 10000, "ongoing": false},
+        {"app": "b", "start": 10000, "end": 20000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 10000, "sessions": 1},
+        {"app": "b", "totalMs": 10000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "moving between screens of one app is one session",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 5000, "type": "background", "app": "a"},
+        {"t": 5300, "type": "foreground", "app": "a"},
+        {"t": 9000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 9000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 9000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "a pause longer than the merge gap makes two sessions",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 5000, "type": "background", "app": "a"},
+        {"t": 8000, "type": "foreground", "app": "a"},
+        {"t": 9000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 5000, "ongoing": false},
+        {"app": "a", "start": 8000, "end": 9000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 6000, "sessions": 2}
+      ]
+    },
+    {
+      "name": "the same app reported in front twice does not restart its session",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 3000, "type": "foreground", "app": "a"},
+        {"t": 6000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 6000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 6000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "screen off ends the session; the gap stays a gap",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 4000, "type": "screenOff"},
+        {"t": 100000, "type": "screenOn"},
+        {"t": 100500, "type": "foreground", "app": "a"},
+        {"t": 101000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 4000, "ongoing": false},
+        {"app": "a", "start": 100500, "end": 101000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 4500, "sessions": 2}
+      ]
+    },
+    {
+      "name": "in front since before the window: cut to the window start",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": -60000, "type": "foreground", "app": "a"},
+        {"t": 30000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 30000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 30000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "the log begins with 'left the front': in front since the window start",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 30000, "type": "background", "app": "a"},
+        {"t": 40000, "type": "foreground", "app": "b"},
+        {"t": 45000, "type": "background", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 30000, "ongoing": false},
+        {"app": "b", "start": 40000, "end": 45000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 30000, "sessions": 1},
+        {"app": "b", "totalMs": 5000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "still in front now: session runs to now and is marked ongoing",
+      "nowOffsetMs": 50000,
+      "events": [
+        {"t": 10000, "type": "foreground", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 10000, "end": 50000, "ongoing": true}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 40000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "now is past the window: session is cut at the window end",
+      "nowOffsetMs": 90000000,
+      "events": [
+        {"t": 86390000, "type": "foreground", "app": "a"},
+        {"t": 86500000, "type": "background", "app": "a"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 86390000, "end": 86400000, "ongoing": true}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 10000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "events after now are not used",
+      "nowOffsetMs": 10000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 5000, "type": "background", "app": "a"},
+        {"t": 20000, "type": "foreground", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 5000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 5000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "shutdown ends the session",
+      "nowOffsetMs": 600000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 7000, "type": "shutdown"},
+        {"t": 500000, "type": "startup"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 7000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 7000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "power lost without a shutdown: session ends at the last event before the start-up",
+      "nowOffsetMs": 1000000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 5000, "type": "foreground", "app": "b"},
+        {"t": 9000, "type": "screenOn"},
+        {"t": 900000, "type": "startup"},
+        {"t": 905000, "type": "foreground", "app": "c"},
+        {"t": 910000, "type": "background", "app": "c"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 5000, "ongoing": false},
+        {"app": "b", "start": 5000, "end": 9000, "ongoing": false},
+        {"app": "c", "start": 905000, "end": 910000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "a", "totalMs": 5000, "sessions": 1},
+        {"app": "c", "totalMs": 5000, "sessions": 1},
+        {"app": "b", "totalMs": 4000, "sessions": 1}
+      ]
+    },
+    {
+      "name": "totals are ordered by time, longest first",
+      "nowOffsetMs": 200000,
+      "events": [
+        {"t": 0, "type": "foreground", "app": "a"},
+        {"t": 10000, "type": "background", "app": "a"},
+        {"t": 20000, "type": "foreground", "app": "b"},
+        {"t": 40000, "type": "background", "app": "b"},
+        {"t": 60000, "type": "foreground", "app": "b"},
+        {"t": 70000, "type": "background", "app": "b"}
+      ],
+      "sessions": [
+        {"app": "a", "start": 0, "end": 10000, "ongoing": false},
+        {"app": "b", "start": 20000, "end": 40000, "ongoing": false},
+        {"app": "b", "start": 60000, "end": 70000, "ongoing": false}
+      ],
+      "totals": [
+        {"app": "b", "totalMs": 30000, "sessions": 2},
+        {"app": "a", "totalMs": 10000, "sessions": 1}
+      ]
+    }
+  ]
+}

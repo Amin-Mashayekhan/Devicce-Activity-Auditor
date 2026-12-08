@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Ayna">
+  <rect width="1024" height="1024" rx="228.0" fill="#1F6F6B"/>
+  <circle cx="476.0" cy="548.0" r="259.0" fill="none" stroke="#F7F3EA" stroke-width="62.0"/>
+  <line x1="345.0" y1="551.0" x2="479.0" y2="417.0" stroke="#F7F3EA" stroke-width="40.0" stroke-linecap="round"/>
+  <line x1="319.0" y1="455.0" x2="383.0" y2="391.0" stroke="#F7F3EA" stroke-width="40.0" stroke-linecap="round"/>
+  <circle cx="760.0" cy="264.0" r="72.0" fill="#FF7A59"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">آينا</string>
+    <string name="capture_channel_name">تسجيل الشاشة</string>
+    <string name="capture_channel_description">يظهر طوال مدة تشغيل تسجيل الشاشة.</string>
+    <string name="capture_notification_title">تسجيل الشاشة يعمل</string>
+    <string name="capture_notification_text">تُحفظ الآن صور للشاشة على هذا الجهاز.</string>
+    <string name="capture_notification_stop">إيقاف</string>
+</resources>

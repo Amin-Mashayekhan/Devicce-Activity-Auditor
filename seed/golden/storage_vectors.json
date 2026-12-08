@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "about": "Reference cases for the storage estimate, worked out by hand. capturesPerDay = activeHours * 3600 / intervalSeconds; bytesPerDay = round(capturesPerDay * bytesPerCapture); steadyStateBytes = bytesPerDay * retentionDays. The first five rows are the 'balanced' table of the design document (90 KiB = 92160 bytes a capture, 4 hours of screen time a day, 7 days kept). Never edit a case to make a test pass.",
+  "cases": [
+    {
+      "name": "every 5 s",
+      "intervalSeconds": 5, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": null,
+      "capturesPerDay": 2880, "bytesPerDay": 265420800, "steadyStateBytes": 1857945600, "exceedsCap": false, "expectedBytes": 1857945600
+    },
+    {
+      "name": "every 10 s",
+      "intervalSeconds": 10, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": null,
+      "capturesPerDay": 1440, "bytesPerDay": 132710400, "steadyStateBytes": 928972800, "exceedsCap": false, "expectedBytes": 928972800
+    },
+    {
+      "name": "every 30 s",
+      "intervalSeconds": 30, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": null,
+      "capturesPerDay": 480, "bytesPerDay": 44236800, "steadyStateBytes": 309657600, "exceedsCap": false, "expectedBytes": 309657600
+    },
+    {
+      "name": "every 60 s",
+      "intervalSeconds": 60, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": null,
+      "capturesPerDay": 240, "bytesPerDay": 22118400, "steadyStateBytes": 154828800, "exceedsCap": false, "expectedBytes": 154828800
+    },
+    {
+      "name": "every 5 min",
+      "intervalSeconds": 300, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": null,
+      "capturesPerDay": 48, "bytesPerDay": 4423680, "steadyStateBytes": 30965760, "exceedsCap": false, "expectedBytes": 30965760
+    },
+    {
+      "name": "the cap binds before the window is full",
+      "intervalSeconds": 5, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": 1073741824,
+      "capturesPerDay": 2880, "bytesPerDay": 265420800, "steadyStateBytes": 1857945600, "exceedsCap": true, "expectedBytes": 1073741824
+    },
+    {
+      "name": "the cap is roomy: the window binds",
+      "intervalSeconds": 60, "bytesPerCapture": 92160, "activeHoursPerDay": 4, "retentionDays": 7, "capBytes": 2147483648,
+      "capturesPerDay": 240, "bytesPerDay": 22118400, "steadyStateBytes": 154828800, "exceedsCap": false, "expectedBytes": 154828800
+    },
+    {
+      "name": "captures per day need not be whole",
+      "intervalSeconds": 7, "bytesPerCapture": 1000, "activeHoursPerDay": 1, "retentionDays": 2, "capBytes": null,
+      "capturesPerDay": 514.2857142857143, "bytesPerDay": 514286, "steadyStateBytes": 1028572, "exceedsCap": false, "expectedBytes": 1028572
+    }
+  ]
+}

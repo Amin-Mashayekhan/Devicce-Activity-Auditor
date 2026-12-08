@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ayna</string>
+    <string name="capture_channel_name">Screen capture</string>
+    <string name="capture_channel_description">Shown the whole time screen capture is on.</string>
+    <string name="capture_notification_title">Screen capture is on</string>
+    <string name="capture_notification_text">Pictures of the screen are being saved on this device.</string>
+    <string name="capture_notification_stop">Stop</string>
+</resources>

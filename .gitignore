@@ -1,0 +1,22 @@
+.dart_tool/
+build/
+coverage/
+*.iml
+.idea/
+.vscode/
+.flutter-plugins*
+.DS_Store
+
+# Lock files: the workspace root holds the single pubspec.lock that is committed.
+app/pubspec.lock
+packages/*/pubspec.lock
+
+# Android: machine paths and signing material never enter the repository.
+app/android/local.properties
+app/android/.gradle/
+app/android/key.properties
+*.jks
+*.keystore
+
+# Locally built files for sharing (releases are built by CI).
+/dist/

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayna · Privacy Policy · سياسة الخصوصية · سیاست حریم خصوصی</title>
+<meta name="description" content="Ayna privacy policy in English, Arabic and Persian. Draft, awaiting legal review.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/ayna-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<a href="index.html"><img src="assets/ayna-icon.svg" width="40" height="40" alt="Ayna"></a>
+<a href="index.html">Ayna</a>
+<nav class="nav" aria-label="Language / اللغة / زبان">
+<a href="#en" lang="en" hreflang="en">English</a>
+<a href="#ar" lang="ar" hreflang="ar">العربية</a>
+<a href="#fa" lang="fa" hreflang="fa">فارسی</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<section id="en" lang="en" dir="ltr" class="policy">
+<h2>Ayna: Privacy Policy</h2>
+<blockquote><p><strong>Draft: to be reviewed by a lawyer before publication.</strong> Written from what the app's code does. It is not legal advice and has not been checked against any country's law.</p></blockquote>
+<p>Effective date: <code>[OWNER: date]</code><br>Provider: <code>[OWNER: legal name and address]</code><br>Contact: <code>[OWNER: contact email]</code></p>
+<h3>In short</h3>
+<p>Ayna keeps everything it records on your device. It has no account, no server and no analytics. The Android app has no network permission, so it cannot send data over the internet. We (the provider) receive nothing about you or your device.</p>
+<h3>What Ayna records, and where it is kept</h3>
+<p>Only on your device:</p>
+<ul><li><strong>Pictures of the screen</strong>, taken at the interval you choose, only while you have switched capture on. They are stored encrypted (AES-256-GCM). On Android the key is held by the Android Keystore and does not leave the device. In the browser and on desktop the key is wrapped with a key derived from your PIN.</li><li><strong>On Android, which app was in front and when</strong>, read from Android's own usage record, if you grant "usage access" in system settings. Only app names and times are read, nothing inside the apps. This is shown to you inside the app.</li><li><strong>Your settings</strong> (interval, picture quality and size, how long to keep pictures, storage limit, language, theme, auto-lock time).</li><li><strong>PIN-related data:</strong> material derived from your PIN with a slow, salted function (PBKDF2), used to check it and, on desktop and in the browser, to unlock the picture key. <strong>Your PIN itself is never stored.</strong> If you set a pattern, the same applies to it. If you turn on fingerprint unlock on Android, the check is done by Android; Ayna does not receive or store your fingerprint.</li></ul>
+<h3>What Ayna does not do with it</h3>
+<ul><li>It does not upload, sync or share any of this.</li><li>It has no account system, no analytics, no advertising and no third-party services or code that contacts a server.</li><li>It does not log keystrokes or read what is inside other apps. Windows that an app marks as protected appear black in pictures; Ayna does not work around that.</li><li>Backups and device-to-device transfer on Android exclude the app's data.</li></ul>
+<h3>Visibility</h3>
+<p>Ayna is designed to be seen while it records. On Android, the system shows its screen-capture sign and Ayna shows a notification that cannot be switched off while capture runs. In the browser, the browser shows its sharing sign. On desktop, the app's window says capture is on. At first start Ayna asks you to confirm that everyone who uses the device knows it is recorded. Please use it only on your own device, or one whose user knows and agrees. Recording people without their knowledge is against the law in many places.</p>
+<h3>Permissions (Android) and why</h3>
+<div class="tw"><table class="narrow"><thead><tr><th scope="col">Permission</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Foreground service, type media projection</td><td>Capture runs as a foreground service with its notification.</td></tr><tr><td>Notifications</td><td>To show that notification.</td></tr><tr><td>Usage access (<code>PACKAGE_USAGE_STATS</code>), granted by you in system settings</td><td>To list which app was in front and when.</td></tr><tr><td>Run at device start</td><td>So the scheduled deletion of old pictures survives a restart. It deletes; it never starts capture.</td></tr><tr><td>Biometric</td><td>To unlock the app with a fingerprint, if you turn that on.</td></tr></tbody></table></div>
+<p>Screen capture itself is permitted by you in Android's own dialog each time you start capture. There is no internet permission.</p>
+<h3>Retention and your control</h3>
+<ul><li>Pictures are deleted by themselves after the number of days you choose (default 7, up to 90), and the oldest are deleted first when they exceed the storage limit you set (default 2 GB).</li><li>You can delete a picture, or all pictures, in the app at any time.</li><li>"Reset the app" deletes every picture and the PIN.</li><li>Uninstalling the app removes its data from the device (as Android does for app storage). In the browser, clearing the site's data removes it.</li><li>A forgotten PIN cannot be recovered by us or by anyone; resetting deletes the pictures.</li><li>Android's usage access can be withdrawn at any time in system settings.</li></ul>
+<h3>Diagnostics</h3>
+<p>"Copy diagnostics" in Settings puts a short technical log on your clipboard when you press it. It contains no pictures and no app names. Ayna does not send it anywhere; if you share it, that is your choice.</p>
+<h3>Security, honestly</h3>
+<p>Pictures are encrypted at rest. The PIN keeps a person holding the device out of the app. On Android it does not protect against someone who can run code as the app on an unlocked device. On desktop and in the browser a short PIN can be guessed on a copy of the app's files; a PIN of 8 or more digits makes that impractical. No system is perfectly secure.</p>
+<h3>Children</h3>
+<p>Ayna is not directed to children. <code>[OWNER: confirm age position]</code></p>
+<h3>Other platforms</h3>
+<p>The web version stores data in your browser's own storage for the site, on your device. The Windows, Linux and macOS versions store data in the app's own files on your computer. The same promises apply: nothing is sent anywhere by the app. The web version is loaded from a web server, which, like any web server, may keep ordinary access logs; <code>[OWNER: describe hosting and its logs once decided]</code>.</p>
+<h3>Changes</h3>
+<p>If this policy changes, the new version will be published with its date at <code>[OWNER: policy URL]</code>.</p>
+<h3>Your rights and jurisdiction</h3>
+<p>Because the provider receives no personal data, there is normally nothing to access, correct or erase on our side; you control the data on your device. Rights under local law and the governing jurisdiction: <code>[OWNER: jurisdiction and lawyer's wording]</code>.</p>
+</section>
+
+<section id="ar" lang="ar" dir="rtl" class="policy">
+<h2>آينا: سياسة الخصوصية</h2>
+<blockquote><p><strong>مسودة: يجب أن يراجعها محامٍ قبل النشر.</strong> كُتبت استنادًا إلى ما تفعله شيفرة التطبيق. وهي ليست استشارة قانونية ولم تُطابَق مع قانون أي بلد.</p></blockquote>
+<p>تاريخ السريان: <code>[OWNER: التاريخ]</code><br>الجهة المزوِّدة: <code>[OWNER: الاسم القانوني والعنوان]</code><br>التواصل: <code>[OWNER: البريد الإلكتروني للتواصل]</code></p>
+<h3>باختصار</h3>
+<p>يحتفظ آينا بكل ما يسجّله على جهازك. ليس فيه حساب ولا خادم ولا تحليلات. تطبيق أندرويد ليس لديه إذن استخدام الشبكة، فلا يستطيع إرسال بيانات عبر الإنترنت. نحن (الجهة المزوِّدة) لا نتلقى شيئًا عنك ولا عن جهازك.</p>
+<h3>ما الذي يسجّله آينا، وأين يُحفظ</h3>
+<p>على جهازك فقط:</p>
+<ul><li><strong>صور الشاشة</strong>، تُلتقط بالفاصل الزمني الذي تختاره، وفقط عندما تشغّل الالتقاط. تُحفظ مشفّرة (AES-256-GCM). في أندرويد يحتفظ Keystore الخاص بأندرويد بالمفتاح ولا يغادر الجهاز. وفي المتصفح وعلى سطح المكتب يُغلَّف المفتاح بمفتاح مشتق من رمز PIN الخاص بك.</li><li><strong>في أندرويد، أي تطبيق كان في المقدمة ومتى</strong>، من سجل الاستخدام الخاص بأندرويد نفسه، إن منحتَ «الوصول إلى بيانات الاستخدام» في إعدادات النظام. تُقرأ أسماء التطبيقات والأوقات فقط، لا شيء داخل التطبيقات. وتُعرض لك هذه القائمة داخل التطبيق.</li><li><strong>إعداداتك</strong> (الفاصل الزمني، وجودة الصورة وحجمها، ومدة الاحتفاظ بالصور، وحد التخزين، واللغة، والمظهر، ومدة القفل التلقائي).</li><li><strong>بيانات متعلقة برمز PIN:</strong> مادة مشتقة من رمزك بدالة بطيئة مملّحة (PBKDF2)، تُستعمل للتحقق منه، وعلى سطح المكتب وفي المتصفح لفتح مفتاح الصور. <strong>رمز PIN نفسه لا يُخزَّن أبدًا.</strong> وإن حددتَ نمطًا فالأمر نفسه ينطبق عليه. وإن شغّلتَ الفتح ببصمة الإصبع في أندرويد، فإن أندرويد هو من يجري التحقق؛ ولا يتلقى آينا بصمتك ولا يخزّنها.</li></ul>
+<h3>ما الذي لا يفعله آينا بهذه البيانات</h3>
+<ul><li>لا يرفع شيئًا منها ولا يزامنه ولا يشاركه.</li><li>ليس فيه نظام حسابات، ولا تحليلات، ولا إعلانات، ولا خدمات أو شيفرة من أطراف ثالثة تتصل بخادم.</li><li>لا يسجّل ما تكتبه ولا يقرأ ما بداخل التطبيقات الأخرى. النوافذ التي يعلّمها تطبيق ما «محمية» تظهر سوداء في الصور، وآينا لا يتحايل على ذلك.</li><li>النسخ الاحتياطي والنقل بين الأجهزة في أندرويد لا يشملان بيانات التطبيق.</li></ul>
+<h3>الظهور</h3>
+<p>صُمّم آينا ليُرى أثناء التسجيل. في أندرويد يعرض النظام علامة التقاط الشاشة ويعرض آينا إشعارًا لا يمكن إغلاقه ما دام الالتقاط يعمل. في المتصفح يعرض المتصفح علامة المشاركة الخاصة به. وعلى سطح المكتب تبيّن نافذة التطبيق أن الالتقاط يعمل. عند أول تشغيل يطلب منك آينا أن تؤكد أن كل من يستخدم الجهاز يعلم أنه يُسجَّل. يُرجى استخدامه على جهازك فقط، أو على جهاز يعلم مستخدمه بالأمر ويوافق. تسجيل الناس دون علمهم مخالف للقانون في أماكن كثيرة.</p>
+<h3>الأذونات (أندرويد) وسببها</h3>
+<div class="tw"><table class="narrow"><thead><tr><th scope="col">الإذن</th><th scope="col">الغرض</th></tr></thead><tbody><tr><td>خدمة المقدمة، من نوع إسقاط الوسائط</td><td>يعمل الالتقاط خدمةَ مقدمة مع إشعارها.</td></tr><tr><td>الإشعارات</td><td>لعرض هذا الإشعار.</td></tr><tr><td>الوصول إلى بيانات الاستخدام (<code>PACKAGE_USAGE_STATS</code>)، تمنحه أنت من إعدادات النظام</td><td>لعرض أي تطبيق كان في المقدمة ومتى.</td></tr><tr><td>التشغيل عند بدء الجهاز</td><td>ليبقى حذف الصور القديمة المجدول قائمًا بعد إعادة التشغيل. هو يحذف فقط، ولا يبدأ الالتقاط أبدًا.</td></tr><tr><td>القياسات الحيوية</td><td>لفتح التطبيق ببصمة الإصبع، إن شغّلتَ ذلك.</td></tr></tbody></table></div>
+<p>التقاط الشاشة نفسه تأذن به أنت في نافذة أندرويد الخاصة في كل مرة تبدأ فيها الالتقاط. ولا يوجد إذن للإنترنت.</p>
+<h3>الاحتفاظ وتحكّمك</h3>
+<ul><li>تُحذف الصور من تلقاء نفسها بعد عدد الأيام الذي تختاره (الافتراضي 7، وحتى 90)، وتُحذف الأقدم أولًا عندما تتجاوز حد التخزين الذي حددتَه (الافتراضي 2 غيغابايت).</li><li>يمكنك حذف صورة أو كل الصور في التطبيق في أي وقت.</li><li>«إعادة ضبط التطبيق» تحذف كل الصور ورمز PIN.</li><li>إزالة التطبيق تزيل بياناته من الجهاز (كما يفعل أندرويد بتخزين التطبيقات). وفي المتصفح يزيلها مسح بيانات الموقع.</li><li>رمز PIN المنسيّ لا نستطيع نحن ولا أي أحد استرجاعه؛ وإعادة الضبط تحذف الصور.</li><li>يمكنك سحب الوصول إلى بيانات الاستخدام في أي وقت من إعدادات النظام.</li></ul>
+<h3>معلومات التشخيص</h3>
+<p>«نسخ معلومات التشخيص» في الإعدادات يضع في الحافظة سجلًّا تقنيًّا قصيرًا عند ضغطك الزر. لا يحتوي صورًا ولا أسماء تطبيقات. ولا يرسله آينا إلى أي مكان؛ وإن شاركتَه فذلك قرارك.</p>
+<h3>الأمان، بصراحة</h3>
+<p>تُحفظ الصور مشفّرة. ورمز PIN يُبعد من يحمل الجهاز عن التطبيق. وفي أندرويد لا يحمي من شخص يستطيع تشغيل شيفرة بوصفها التطبيق على جهاز مفتوح. وعلى سطح المكتب وفي المتصفح يمكن تخمين رمز PIN قصير على نسخة من ملفات التطبيق؛ ورمز من 8 أرقام أو أكثر يجعل ذلك غير عملي. لا يوجد نظام آمن تمامًا.</p>
+<h3>الأطفال</h3>
+<p>آينا ليس موجّهًا إلى الأطفال. <code>[OWNER: تأكيد الموقف من السن]</code></p>
+<h3>المنصات الأخرى</h3>
+<p>تحفظ نسخة الويب البيانات في تخزين المتصفح الخاص بالموقع، على جهازك. وتحفظ نسخ Windows وLinux وmacOS البيانات في ملفات التطبيق نفسه على حاسوبك. وتنطبق الوعود نفسها: التطبيق لا يرسل شيئًا إلى أي مكان. أما نسخة الويب فتُحمَّل من خادم ويب، وقد يحتفظ، كأي خادم ويب، بسجلات وصول عادية؛ <code>[OWNER: وصف الاستضافة وسجلاتها بعد اتخاذ القرار]</code>.</p>
+<h3>التغييرات</h3>
+<p>إذا تغيرت هذه السياسة فستُنشر النسخة الجديدة بتاريخها على <code>[OWNER: رابط السياسة]</code>.</p>
+<h3>حقوقك والاختصاص القضائي</h3>
+<p>لأن الجهة المزوِّدة لا تتلقى أي بيانات شخصية، فلا يوجد عادةً ما يمكن الاطلاع عليه أو تصحيحه أو محوه لدينا؛ والبيانات على جهازك في يدك. الحقوق بموجب القانون المحلي والاختصاص القضائي الحاكم: <code>[OWNER: الاختصاص القضائي وصياغة المحامي]</code>.</p>
+</section>
+
+<section id="fa" lang="fa" dir="rtl" class="policy">
+<h2>آینا: سیاست حریم خصوصی</h2>
+<blockquote><p><strong>پیش‌نویس: پیش از انتشار باید حقوق‌دان بازبینی کند.</strong> بر پایه‌ی کارکرد کد برنامه نوشته شده است. مشاوره‌ی حقوقی نیست و با قانون هیچ کشوری تطبیق داده نشده است.</p></blockquote>
+<p>تاریخ اجرا: <code>[OWNER: تاریخ]</code><br>ارائه‌دهنده: <code>[OWNER: نام قانونی و نشانی]</code><br>تماس: <code>[OWNER: ایمیل تماس]</code></p>
+<h3>خلاصه</h3>
+<p>آینا هر چه ثبت می‌کند روی دستگاه شما نگه می‌دارد. حساب کاربری، سرور و ابزار تحلیل ندارد. برنامه‌ی اندروید مجوز شبکه ندارد و بنابراین نمی‌تواند چیزی را از راه اینترنت بفرستد. ما (ارائه‌دهنده) هیچ اطلاعاتی درباره‌ی شما یا دستگاه‌تان دریافت نمی‌کنیم.</p>
+<h3>آینا چه چیزی ثبت می‌کند و کجا نگه می‌دارد</h3>
+<p>فقط روی دستگاه شما:</p>
+<ul><li><strong>تصویر صفحه</strong>، با فاصله‌ای که خودتان تعیین می‌کنید و فقط وقتی ثبت را روشن کرده‌اید. رمزگذاری‌شده ذخیره می‌شود (AES-256-GCM). در اندروید کلید را Keystore اندروید نگه می‌دارد و از دستگاه بیرون نمی‌رود. در مرورگر و رایانه، کلید با کلیدی که از رمز عددی شما ساخته می‌شود پوشانده شده است.</li><li><strong>در اندروید، اینکه کدام برنامه کی جلوی چشم بوده</strong>، از گزارش خودِ اندروید، اگر در تنظیمات سیستم «دسترسی به میزان استفاده» را بدهید. فقط نام برنامه‌ها و زمان‌ها خوانده می‌شود، نه چیزی از درون آن‌ها. این فهرست در خود برنامه به شما نشان داده می‌شود.</li><li><strong>تنظیمات شما</strong> (فاصله، کیفیت و اندازه‌ی تصویر، مدت نگه‌داری، سقف حافظه، زبان، پوسته، زمان قفل خودکار).</li><li><strong>داده‌های مربوط به رمز:</strong> موادی که با تابعی کند و نمک‌دار (PBKDF2) از رمز عددی شما ساخته می‌شود و برای بررسی رمز و، در رایانه و مرورگر، برای باز کردن کلید تصویرها به کار می‌رود. <strong>خود رمز عددی هرگز ذخیره نمی‌شود.</strong> اگر الگو تعریف کنید همین حکم را دارد. اگر در اندروید باز کردن با اثر انگشت را روشن کنید، بررسی را اندروید انجام می‌دهد؛ آینا اثر انگشت شما را دریافت یا ذخیره نمی‌کند.</li></ul>
+<h3>آینا با این‌ها چه کاری نمی‌کند</h3>
+<ul><li>هیچ‌کدام را بارگذاری، همگام یا به اشتراک نمی‌گذارد.</li><li>سامانه‌ی حساب کاربری، ابزار تحلیل، تبلیغات یا خدمات و کد اشخاص ثالث که به سروری وصل شود ندارد.</li><li>آنچه تایپ می‌کنید را ثبت نمی‌کند و درون برنامه‌های دیگر را نمی‌خواند. پنجره‌هایی که برنامه «محافظت‌شده» علامت می‌زند در تصویر سیاه دیده می‌شود و آینا آن را دور نمی‌زند.</li><li>پشتیبان‌گیری و انتقال از دستگاهی به دستگاه دیگر در اندروید، داده‌ی برنامه را شامل نمی‌شود.</li></ul>
+<h3>آشکار بودن</h3>
+<p>آینا طوری ساخته شده که هنگام ثبت دیده شود. در اندروید، سیستم نشانه‌ی ضبط صفحه را نشان می‌دهد و آینا اعلانی دارد که تا وقتی ثبت ادامه دارد خاموش نمی‌شود. در مرورگر، خود مرورگر نشانه‌ی هم‌رسانی را نشان می‌دهد. در رایانه، پنجره‌ی برنامه روشن بودن ثبت را نشان می‌دهد. در اولین اجرا از شما خواسته می‌شود تأیید کنید همه‌ی استفاده‌کنندگان دستگاه می‌دانند ثبت می‌شود. لطفاً فقط روی دستگاه خودتان یا دستگاهی استفاده کنید که کاربرش خبر دارد و موافق است. ثبت فعالیت دیگران بدون اطلاع‌شان در بسیاری از جاها خلاف قانون است.</p>
+<h3>مجوزها (اندروید) و دلیلشان</h3>
+<div class="tw"><table class="narrow"><thead><tr><th scope="col">مجوز</th><th scope="col">هدف</th></tr></thead><tbody><tr><td>سرویس پیش‌زمینه از نوع ضبط رسانه</td><td>ثبت به‌صورت سرویس پیش‌زمینه همراه با اعلانش اجرا می‌شود.</td></tr><tr><td>اعلان‌ها</td><td>برای نمایش همان اعلان.</td></tr><tr><td>دسترسی به میزان استفاده (<code>PACKAGE_USAGE_STATS</code>)، که خودتان در تنظیمات سیستم می‌دهید</td><td>فهرست‌کردن اینکه کدام برنامه کی جلوی چشم بوده.</td></tr><tr><td>اجرا هنگام روشن شدن دستگاه</td><td>تا حذف زمان‌بندی‌شده‌ی تصویرهای قدیمی بعد از راه‌اندازی دوباره هم بماند. فقط حذف می‌کند و هرگز ثبت را شروع نمی‌کند.</td></tr><tr><td>زیست‌سنجی</td><td>باز کردن برنامه با اثر انگشت، اگر روشنش کنید.</td></tr></tbody></table></div>
+<p>اجازه‌ی ضبط صفحه را هر بار که ثبت را شروع می‌کنید خودتان در پنجره‌ی خودِ اندروید می‌دهید. مجوز اینترنت وجود ندارد.</p>
+<h3>نگه‌داری و اختیار شما</h3>
+<ul><li>تصویرها بعد از تعداد روزی که تعیین می‌کنید (پیش‌فرض ۷ روز، تا ۹۰ روز) خودبه‌خود حذف می‌شوند و وقتی از سقف حافظه‌ای که گذاشته‌اید (پیش‌فرض ۲ گیگابایت) بیشتر شوند، قدیمی‌ترها اول حذف می‌شوند.</li><li>هر وقت بخواهید می‌توانید در برنامه یک تصویر یا همه‌ی تصویرها را پاک کنید.</li><li>«بازنشانی برنامه» همه‌ی تصویرها و رمز را حذف می‌کند.</li><li>حذف نصب برنامه، داده‌های آن را از دستگاه برمی‌دارد (همان‌طور که اندروید با حافظه‌ی برنامه‌ها می‌کند). در مرورگر، پاک کردن داده‌ی سایت آن را برمی‌دارد.</li><li>رمز فراموش‌شده را نه ما و نه هیچ‌کس دیگر نمی‌تواند بازیابی کند؛ بازنشانی، تصویرها را حذف می‌کند.</li><li>دسترسی به میزان استفاده را هر وقت خواستید در تنظیمات سیستم پس بگیرید.</li></ul>
+<h3>گزارش فنی</h3>
+<p>«کپی گزارش فنی» در تنظیمات، فقط وقتی دکمه را بزنید، یک گزارش فنی کوتاه را در کلیپ‌بورد می‌گذارد. تصویر و نام برنامه‌ها در آن نیست. آینا آن را جایی نمی‌فرستد؛ اگر آن را با کسی در میان بگذارید، تصمیم خودتان است.</p>
+<h3>امنیت، صادقانه</h3>
+<p>تصویرها رمزگذاری‌شده نگه داشته می‌شوند. رمز عددی کسی را که دستگاه دستش است از برنامه دور نگه می‌دارد. در اندروید، در برابر کسی که بتواند روی دستگاهِ باز، کد را به‌جای برنامه اجرا کند محافظت نمی‌کند. در رایانه و مرورگر، رمز کوتاه را می‌شود روی نسخه‌ای از پرونده‌های برنامه حدس زد؛ رمزی با ۸ رقم یا بیشتر این کار را عملاً ناممکن می‌کند. هیچ سامانه‌ای کاملاً امن نیست.</p>
+<h3>کودکان</h3>
+<p>آینا برای کودکان نیست. <code>[OWNER: تأیید موضع سنی]</code></p>
+<h3>سکوهای دیگر</h3>
+<p>نسخه‌ی وب داده را در حافظه‌ی خود مرورگر برای همان سایت و روی دستگاه شما نگه می‌دارد. نسخه‌های ویندوز، لینوکس و مک داده را در پرونده‌های خود برنامه روی رایانه‌ی شما نگه می‌دارند. همین قول‌ها اینجا هم برقرار است: برنامه چیزی را به جایی نمی‌فرستد. نسخه‌ی وب از یک وب‌سرور بارگیری می‌شود که مثل هر وب‌سرور ممکن است گزارش‌های دسترسی عادی نگه دارد؛ <code>[OWNER: میزبانی و گزارش‌های آن را پس از تصمیم شرح دهید]</code>.</p>
+<h3>تغییرها</h3>
+<p>اگر این سیاست تغییر کند، نسخه‌ی تازه با تاریخش در <code>[OWNER: نشانی سیاست]</code> منتشر می‌شود.</p>
+<h3>حقوق شما و صلاحیت قضایی</h3>
+<p>چون ارائه‌دهنده هیچ داده‌ی شخصی دریافت نمی‌کند، معمولاً نزد ما چیزی برای دسترسی، اصلاح یا حذف نیست؛ داده‌ی روی دستگاه در اختیار خود شماست. حقوق شما طبق قانون محلی و صلاحیت قضایی حاکم: <code>[OWNER: صلاحیت قضایی و عبارت‌بندی حقوق‌دان]</code>.</p>
+</section>
+
+</main>
+<footer>
+<div class="wrap">
+<p><a href="index.html">Ayna</a> · <a href="#en" lang="en">English</a> · <a href="#ar" lang="ar">العربية</a> · <a href="#fa" lang="fa">فارسی</a></p>
+</div>
+</footer>
+</body>
+</html>

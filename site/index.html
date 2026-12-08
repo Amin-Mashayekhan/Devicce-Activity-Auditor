@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayna · An open record of your screen, kept on your device</title>
+<meta name="description" content="Ayna keeps a visible, consent-based record of your device's screen, sealed on the device. No account, no upload. It never hides.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/ayna-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){var d=document.documentElement,L={en:'ltr',ar:'rtl',fa:'rtl'},l=null,m;
+d.className+=' js';
+try{m=/[?&]lang=(en|ar|fa)(?:&|#|$)/.exec(location.search);if(m)l=m[1]}catch(e){}
+if(!l){try{l=localStorage.getItem('ayna-lang')}catch(e){}}
+if(L[l]){d.lang=l;d.dir=L[l]}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar" lang="ar">انتقل إلى المحتوى</span><span class="fa" lang="fa">رفتن به محتوا</span></a>
+
+<header class="hero">
+<div class="wrap">
+<div class="bar"><nav class="langs" aria-label="Language / اللغة / زبان">
+<button class="lb" type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+<button class="lb" type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+<button class="lb" type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+</nav></div>
+<div class="hero-grid">
+<img src="assets/ayna-icon.svg" width="144" height="144" alt="Ayna logo: a ring like a mirror with two glare strokes, and a small coral recording light at its upper right.">
+<div>
+<h1><span class="en">Ayna</span><span class="ar" lang="ar">آينا<span class="latin" lang="en" dir="ltr">Ayna</span></span><span class="fa" lang="fa">آینا<span class="latin" lang="en" dir="ltr">Ayna</span></span></h1>
+<p class="tag en">An open record of your screen, kept on your device.</p>
+<p class="tag ar" lang="ar">سجلٌّ واضح لشاشتك، يبقى على جهازك.</p>
+<p class="tag fa" lang="fa">سابقه‌ای آشکار از صفحه‌ی شما، فقط روی دستگاه خودتان.</p>
+<div class="btns">
+<button class="btn" type="button" disabled aria-disabled="true"><span class="en">Android: Coming soon</span><span class="ar" lang="ar">أندرويد: قريبًا</span><span class="fa" lang="fa">اندروید: به‌زودی</span></button>
+<button class="btn" type="button" disabled aria-disabled="true"><span class="en">Web and desktop: Coming soon</span><span class="ar" lang="ar">الويب وسطح المكتب: قريبًا</span><span class="fa" lang="fa">وب و رایانه: به‌زودی</span></button>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<main id="main" class="wrap">
+
+<section aria-labelledby="how">
+<h2 id="how"><span class="en">How it works</span><span class="ar" lang="ar">كيف يعمل</span><span class="fa" lang="fa">چطور کار می‌کند</span></h2>
+<ol class="steps">
+<li class="en"><h3 data-n="1">Agree</h3><p>Ayna explains what it records and asks you to confirm that everyone who uses the device knows. Then you choose a PIN.</p></li>
+<li class="en"><h3 data-n="2">Record, in the open</h3><p>You switch capture on and pick how often it takes a picture. On Android, the system's capture sign and a notification stay visible until you stop.</p></li>
+<li class="en"><h3 data-n="3">Look back, on the device</h3><p>Pictures, and on Android the system's list of which app was in front, are sealed on the device behind your PIN. Old ones delete themselves after the days you choose.</p></li>
+<li class="ar" lang="ar"><h3 data-n="1">الموافقة</h3><p>يشرح آينا ما الذي يسجّله، ويطلب منك أن تؤكد أن كل من يستخدم الجهاز يعلم بذلك. ثم تختار رمز PIN.</p></li>
+<li class="ar" lang="ar"><h3 data-n="2">التسجيل علنًا</h3><p>تشغّل الالتقاط وتختار كل كم من الوقت يلتقط صورة. في أندرويد تبقى علامة الالتقاط الخاصة بالنظام وإشعارٌ ظاهرين حتى توقف الالتقاط.</p></li>
+<li class="ar" lang="ar"><h3 data-n="3">المراجعة على الجهاز نفسه</h3><p>تُحفظ الصور، وفي أندرويد قائمة النظام بالتطبيق الذي كان في المقدمة، مشفّرة على الجهاز خلف رمز PIN. وتُحذف القديمة من تلقاء نفسها بعد عدد الأيام الذي تختاره.</p></li>
+<li class="fa" lang="fa"><h3 data-n="۱">موافقت</h3><p>آینا توضیح می‌دهد چه چیزی ثبت می‌شود و از شما می‌خواهد تأیید کنید همه‌ی استفاده‌کنندگان دستگاه خبر دارند. بعد یک رمز عددی انتخاب می‌کنید.</p></li>
+<li class="fa" lang="fa"><h3 data-n="۲">ثبت، آشکارا</h3><p>ثبت را روشن می‌کنید و فاصله‌ی تصویرها را برمی‌گزینید. در اندروید، نشانه‌ی ضبط صفحه‌ی سیستم و یک اعلان تا وقتی متوقفش نکرده‌اید دیده می‌شوند.</p></li>
+<li class="fa" lang="fa"><h3 data-n="۳">مرور، روی خود دستگاه</h3><p>تصویرها، و در اندروید فهرست برنامه‌ای که سیستم ثبت کرده، پشت رمز عددی روی دستگاه رمزگذاری و نگه‌داری می‌شوند. تصویرهای قدیمی بعد از تعداد روزی که تعیین کرده‌اید خودبه‌خود حذف می‌شوند.</p></li>
+</ol>
+</section>
+
+<section aria-labelledby="visible">
+<h2 id="visible"><span class="dot" aria-hidden="true"></span><span class="en">Visible by design</span><span class="ar" lang="ar">ظاهر بالتصميم</span><span class="fa" lang="fa">آشکار از پایه</span></h2>
+<p class="muted en">Like the light on the logo, recording is meant to be seen. These are properties of the design, not settings.</p>
+<p class="muted ar" lang="ar">مثل النقطة على الشعار، التسجيل ينبغي أن يُرى. هذه خصائص في التصميم، وليست إعدادات.</p>
+<p class="muted fa" lang="fa">مثل نقطه‌ی روی نشان، ثبت باید دیده شود. این‌ها ویژگی‌های طراحی‌اند، نه تنظیم.</p>
+<ul class="cards">
+<li class="en"><h3>No hiding</h3><p>No hidden or disguised icon. The app keeps its real name and icon.</p></li>
+<li class="en"><h3>Always a sign</h3><p>While capture is on, the system's capture sign and the app's notification (Android), the browser's sharing sign, or the app's own window say so.</p></li>
+<li class="en"><h3>You consent first</h3><p>Android asks you for permission each time capture starts. If you refuse, nothing is captured.</p></li>
+<li class="en"><h3>Not for watching in secret</h3><p>It is for your own device, or one whose user knows and agrees.</p></li>
+<li class="ar" lang="ar"><h3>لا إخفاء</h3><p>لا أيقونة مخفية ولا متنكرة. يحتفظ التطبيق باسمه وأيقونته الحقيقيين.</p></li>
+<li class="ar" lang="ar"><h3>علامة دائمة</h3><p>ما دام الالتقاط يعمل، تدل عليه علامة الالتقاط في النظام وإشعار التطبيق (أندرويد)، أو علامة المشاركة في المتصفح، أو نافذة التطبيق نفسها.</p></li>
+<li class="ar" lang="ar"><h3>موافقتك أولًا</h3><p>يطلب أندرويد إذنك في كل مرة يبدأ فيها الالتقاط. إن رفضتَ فلا يُلتقط شيء.</p></li>
+<li class="ar" lang="ar"><h3>ليس لمراقبة أحد دون علمه</h3><p>هو لجهازك أنت، أو لجهاز يعلم مستخدمه بالأمر ويوافق.</p></li>
+<li class="fa" lang="fa"><h3>پنهان‌کاری ندارد</h3><p>نه آیکون پنهان، نه آیکون مبدل. برنامه نام و آیکون واقعی خودش را نگه می‌دارد.</p></li>
+<li class="fa" lang="fa"><h3>همیشه یک نشانه</h3><p>تا وقتی ثبت روشن است، نشانه‌ی ضبط سیستم و اعلان برنامه (اندروید)، نشانه‌ی هم‌رسانی مرورگر، یا خود پنجره‌ی برنامه آن را نشان می‌دهد.</p></li>
+<li class="fa" lang="fa"><h3>اول رضایت شما</h3><p>اندروید هر بار که ثبت شروع می‌شود از شما اجازه می‌خواهد. اگر نپذیرید، چیزی ثبت نمی‌شود.</p></li>
+<li class="fa" lang="fa"><h3>برای نظارت پنهانی نیست</h3><p>برای دستگاه خودتان است، یا دستگاهی که کاربرش خبر دارد و موافق است.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="platforms">
+<h2 id="platforms"><span class="en">Platforms differ, and Ayna says so</span><span class="ar" lang="ar">المنصات ليست متماثلة، وآينا يقول ذلك</span><span class="fa" lang="fa">سکوها یکسان نیستند و آینا همین را می‌گوید</span></h2>
+<div class="tw en">
+<table>
+<caption>What each platform does and does not do.</caption>
+<thead><tr><th scope="col"></th><th scope="col">Android</th><th scope="col">Browser</th><th scope="col">Windows</th><th scope="col">Linux</th><th scope="col">macOS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pictures of the screen</th><td>Whole screen</td><td>What you pick to share</td><td>Primary screen</td><td>Primary screen</td><td>Primary screen</td></tr>
+<tr><th scope="row">Captures while the app is closed</th><td>Yes</td><td>No (tab must be open)</td><td>No (window must be open)</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">List of app use</th><td>Yes, with your permission</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Fingerprint or pattern unlock</th><td>Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">What protects pictures on disk</th><td>Android Keystore</td><td>Your PIN</td><td>Your PIN</td><td>Your PIN</td><td>Your PIN</td></tr>
+</tbody></table>
+<p class="muted">Windows is used for development. Linux needs a screenshot tool installed and macOS asks for Screen Recording permission; neither has been run by the author yet. Apps that mark their windows as protected appear black.</p>
+</div>
+<div class="tw ar" lang="ar">
+<table>
+<caption>ما الذي تفعله كل منصة وما لا تفعله.</caption>
+<thead><tr><th scope="col"></th><th scope="col">أندرويد</th><th scope="col">المتصفح</th><th scope="col">ويندوز</th><th scope="col">لينكس</th><th scope="col">ماك</th></tr></thead>
+<tbody>
+<tr><th scope="row">صور الشاشة</th><td>الشاشة كلها</td><td>ما تختار مشاركته</td><td>الشاشة الرئيسية</td><td>الشاشة الرئيسية</td><td>الشاشة الرئيسية</td></tr>
+<tr><th scope="row">الالتقاط والتطبيق مغلق</th><td>نعم</td><td>لا (يجب أن يبقى التبويب مفتوحًا)</td><td>لا (يجب أن تبقى النافذة مفتوحة)</td><td>لا</td><td>لا</td></tr>
+<tr><th scope="row">قائمة استخدام التطبيقات</th><td>نعم، بإذنك</td><td>لا</td><td>لا</td><td>لا</td><td>لا</td></tr>
+<tr><th scope="row">الفتح ببصمة الإصبع أو النمط</th><td>نعم</td><td>لا</td><td>لا</td><td>لا</td><td>لا</td></tr>
+<tr><th scope="row">ما الذي يحمي الصور على القرص</th><td>Keystore الخاص بأندرويد</td><td>رمز PIN الخاص بك</td><td>رمز PIN الخاص بك</td><td>رمز PIN الخاص بك</td><td>رمز PIN الخاص بك</td></tr>
+</tbody></table>
+<p class="muted">يُستخدم ويندوز في التطوير. يحتاج لينكس إلى أداة لقطات شاشة مثبّتة، ويطلب ماك إذن «تسجيل الشاشة»؛ ولم يشغّل المؤلف أيًّا منهما بعد. النوافذ التي تعلّمها التطبيقات «محمية» تظهر سوداء.</p>
+</div>
+<div class="tw fa" lang="fa">
+<table>
+<caption>هر سکو چه می‌کند و چه نمی‌کند.</caption>
+<thead><tr><th scope="col"></th><th scope="col">اندروید</th><th scope="col">مرورگر</th><th scope="col">ویندوز</th><th scope="col">لینوکس</th><th scope="col">مک</th></tr></thead>
+<tbody>
+<tr><th scope="row">تصویر از صفحه</th><td>کل صفحه</td><td>آنچه برای هم‌رسانی برمی‌گزینید</td><td>صفحه‌ی اصلی</td><td>صفحه‌ی اصلی</td><td>صفحه‌ی اصلی</td></tr>
+<tr><th scope="row">ثبت وقتی برنامه بسته است</th><td>بله</td><td>خیر (برگه باید باز باشد)</td><td>خیر (پنجره باید باز باشد)</td><td>خیر</td><td>خیر</td></tr>
+<tr><th scope="row">فهرست استفاده از برنامه‌ها</th><td>بله، با اجازه‌ی شما</td><td>خیر</td><td>خیر</td><td>خیر</td><td>خیر</td></tr>
+<tr><th scope="row">باز کردن با اثر انگشت یا الگو</th><td>بله</td><td>خیر</td><td>خیر</td><td>خیر</td><td>خیر</td></tr>
+<tr><th scope="row">محافظ تصویرها روی دیسک</th><td>Keystore اندروید</td><td>رمز عددی شما</td><td>رمز عددی شما</td><td>رمز عددی شما</td><td>رمز عددی شما</td></tr>
+</tbody></table>
+<p class="muted">ویندوز برای توسعه به کار می‌رود. لینوکس به ابزار عکس‌برداری از صفحه نیاز دارد و مک اجازه‌ی ضبط صفحه می‌خواهد؛ سازنده هنوز هیچ‌کدام را اجرا نکرده است. پنجره‌هایی که برنامه‌ها «محافظت‌شده» علامت می‌زنند سیاه دیده می‌شوند.</p>
+</div>
+</section>
+
+<section aria-labelledby="privacy">
+<h2 id="privacy"><span class="en">Privacy in short</span><span class="ar" lang="ar">الخصوصية باختصار</span><span class="fa" lang="fa">حریم خصوصی، خلاصه</span></h2>
+<div class="en">
+<ul>
+<li>Everything stays on your device. No account, no server, no upload.</li>
+<li>The Android app has no network permission.</li>
+<li>No analytics, no ads, no third parties.</li>
+<li>Your PIN is never stored, and you can delete all pictures or reset the app at any time.</li>
+</ul>
+<p>Read the full policy (a draft, awaiting legal review): <a href="privacy.html#en">English</a> · <a href="privacy.html#ar" hreflang="ar" lang="ar">العربية</a> · <a href="privacy.html#fa" hreflang="fa" lang="fa">فارسی</a>.</p>
+</div>
+<div class="ar" lang="ar">
+<ul>
+<li>كل شيء يبقى على جهازك. بلا حساب، وبلا خادم، وبلا رفع.</li>
+<li>تطبيق أندرويد ليس لديه إذن استخدام الشبكة.</li>
+<li>بلا تحليلات، وبلا إعلانات، وبلا أطراف ثالثة.</li>
+<li>رمز PIN لا يُخزَّن أبدًا، ويمكنك في أي وقت حذف كل الصور أو إعادة ضبط التطبيق.</li>
+</ul>
+<p>اقرأ السياسة كاملة (مسودة، بانتظار المراجعة القانونية): <a href="privacy.html#ar" hreflang="ar">العربية</a> · <a href="privacy.html#en" hreflang="en" lang="en">English</a> · <a href="privacy.html#fa" hreflang="fa" lang="fa">فارسی</a>.</p>
+</div>
+<div class="fa" lang="fa">
+<ul>
+<li>همه‌چیز روی دستگاه شما می‌ماند. بدون حساب، بدون سرور، بدون بارگذاری.</li>
+<li>برنامه‌ی اندروید مجوز شبکه ندارد.</li>
+<li>بدون تحلیل‌گر، بدون تبلیغ، بدون اشخاص ثالث.</li>
+<li>رمز عددی شما هرگز ذخیره نمی‌شود و هر وقت بخواهید می‌توانید همه‌ی تصویرها را پاک یا برنامه را بازنشانی کنید.</li>
+</ul>
+<p>متن کامل سیاست (پیش‌نویس، در انتظار بازبینی حقوقی): <a href="privacy.html#fa" hreflang="fa">فارسی</a> · <a href="privacy.html#en" hreflang="en" lang="en">English</a> · <a href="privacy.html#ar" hreflang="ar" lang="ar">العربية</a>.</p>
+</div>
+</section>
+
+<section aria-labelledby="faq">
+<h2 id="faq"><span class="en">Questions</span><span class="ar" lang="ar">أسئلة</span><span class="fa" lang="fa">پرسش‌ها</span></h2>
+<div class="en">
+<details><summary>Can I use it to watch someone secretly?</summary><p>No. Ayna cannot be hidden and is not built for that. Recording people without their knowledge is against the law in many places.</p></details>
+<details><summary>Does anything leave my device?</summary><p>No. There is no account or server, and the Android app has no network permission.</p></details>
+<details><summary>What if I forget my PIN?</summary><p>It cannot be recovered. The only way on is to reset the app, which deletes every picture.</p></details>
+<details><summary>Does it work the same everywhere?</summary><p>No. See the table above: for example only Android captures while the app is closed and lists app use.</p></details>
+<details><summary>Can it capture a banking app or a password manager?</summary><p>Windows that apps mark as protected appear black, and Ayna does not work around that.</p></details>
+<details><summary>Is it free? Where can I get it?</summary><p>Not decided yet. Downloads say "Coming soon".</p></details>
+</div>
+<div class="ar" lang="ar">
+<details><summary>هل أستطيع استخدامه لمراقبة أحد سرًّا؟</summary><p>لا. لا يمكن إخفاء آينا ولم يُبنَ لذلك. تسجيل الناس دون علمهم مخالف للقانون في أماكن كثيرة.</p></details>
+<details><summary>هل يغادر شيءٌ جهازي؟</summary><p>لا. لا يوجد حساب ولا خادم، وتطبيق أندرويد ليس لديه إذن استخدام الشبكة.</p></details>
+<details><summary>ماذا لو نسيت رمز PIN؟</summary><p>لا يمكن استرجاعه. السبيل الوحيد هو إعادة ضبط التطبيق، وهذا يحذف كل الصور.</p></details>
+<details><summary>هل يعمل بالطريقة نفسها في كل مكان؟</summary><p>لا. انظر الجدول أعلاه: مثلًا أندرويد وحده يلتقط والتطبيق مغلق ويعرض قائمة استخدام التطبيقات.</p></details>
+<details><summary>هل يلتقط تطبيقًا مصرفيًّا أو مدير كلمات مرور؟</summary><p>النوافذ التي تعلّمها التطبيقات «محمية» تظهر سوداء، وآينا لا يتحايل على ذلك.</p></details>
+<details><summary>هل هو مجاني؟ وأين أحصل عليه؟</summary><p>لم يُقرَّر ذلك بعد. أزرار التنزيل مكتوب عليها «قريبًا».</p></details>
+</div>
+<div class="fa" lang="fa">
+<details><summary>آیا می‌شود با آن پنهانی کسی را زیر نظر گرفت؟</summary><p>نه. آینا پنهان‌شدنی نیست و برای این کار ساخته نشده است. ثبت فعالیت دیگران بدون اطلاع‌شان در بسیاری از جاها خلاف قانون است.</p></details>
+<details><summary>چیزی از دستگاهم بیرون می‌رود؟</summary><p>نه. حساب یا سروری وجود ندارد و برنامه‌ی اندروید مجوز شبکه ندارد.</p></details>
+<details><summary>اگر رمز عددی را فراموش کنم؟</summary><p>بازیابی نمی‌شود. تنها راه بازنشانی برنامه است که همه‌ی تصویرها را پاک می‌کند.</p></details>
+<details><summary>همه‌جا یکسان کار می‌کند؟</summary><p>نه. جدول بالا را ببینید؛ مثلاً فقط در اندروید حتی با بسته بودن برنامه ثبت انجام می‌شود و استفاده از برنامه‌ها فهرست می‌شود.</p></details>
+<details><summary>از برنامه‌ی بانکی یا مدیر رمز هم تصویر می‌گیرد؟</summary><p>پنجره‌هایی که برنامه‌ها «محافظت‌شده» علامت می‌زنند سیاه دیده می‌شوند و آینا آن را دور نمی‌زند.</p></details>
+<details><summary>رایگان است؟ از کجا بگیرم؟</summary><p>هنوز تصمیمی گرفته نشده. دکمه‌های دریافت «به‌زودی» نوشته‌اند.</p></details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p class="en">Ayna is provided by [OWNER: legal name]. Contact: [OWNER: contact email]. Website: [OWNER: domain]. Address and jurisdiction: [OWNER: details].</p>
+<p class="ar" lang="ar">يقدّم آينا [OWNER: الاسم القانوني]. التواصل: [OWNER: البريد الإلكتروني]. الموقع: [OWNER: النطاق]. العنوان والاختصاص القضائي: [OWNER: التفاصيل].</p>
+<p class="fa" lang="fa">آینا را [OWNER: نام قانونی] ارائه می‌کند. تماس: [OWNER: ایمیل]. وب‌سایت: [OWNER: دامنه]. نشانی و صلاحیت قضایی: [OWNER: جزئیات].</p>
+<p class="en">Ayna is the Turkish word for "mirror", from Persian āyene. This page makes no claim about availability, price or release date.</p>
+<p class="ar" lang="ar">«آينا» (Ayna) كلمة تركية معناها «المرآة»، أصلها الفارسية «آینه». لا تدّعي هذه الصفحة شيئًا عن التوافر أو السعر أو موعد الإصدار.</p>
+<p class="fa" lang="fa">«آینا» (Ayna) در ترکی یعنی آینه و از همین واژه‌ی فارسی گرفته شده است. این صفحه درباره‌ی زمان انتشار، قیمت یا در دسترس بودن ادعایی ندارد.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var h=document.documentElement,L={en:'ltr',ar:'rtl',fa:'rtl'},
+T={en:'Ayna · An open record of your screen, kept on your device',
+ar:'آينا · سجلٌّ واضح لشاشتك، يبقى على جهازك',
+fa:'آینا · سابقه‌ای آشکار از صفحه‌ی شما، فقط روی دستگاه خودتان'},
+D={en:"Ayna keeps a visible, consent-based record of your device's screen, sealed on the device. No account, no upload. It never hides.",
+ar:'يحتفظ آينا بسجلٍّ واضح وبموافقة الجميع لشاشة جهازك، مشفّرًا على الجهاز. بلا حساب وبلا رفع. لا يختبئ أبدًا.',
+fa:'آینا سابقه‌ای آشکار و مبتنی بر رضایت از صفحه‌ی دستگاه شما را رمزگذاری‌شده روی خود دستگاه نگه می‌دارد. بدون حساب، بدون بارگذاری. هرگز پنهان نمی‌شود.'},
+bs=document.querySelectorAll('.lb'),md=document.querySelector('meta[name=description]');
+function set(l,save){
+h.lang=l;h.dir=L[l];document.title=T[l];md.setAttribute('content',D[l]);
+for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-lang')===l?'true':'false');
+if(save){try{localStorage.setItem('ayna-lang',l)}catch(e){}}
+}
+for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-lang'),true)});
+set(L[h.lang]?h.lang:'en',false);
+})();
+</script>
+</body>
+</html>
