@@ -1,0 +1,446 @@
+# Publishes Ayna after every commit to main that passes CI.
+#
+# - A GitHub release for each new app version, with one file per platform.
+#   The file names never change (Ayna-android.apk, Ayna-windows-x64.zip,
+#   ...), so these links always give the newest version:
+#     https://github.com/<release repo>/releases/latest/download/<file>
+# - The landing page (site/) and the web app (at /app/) on GitHub Pages,
+#   with its download buttons pointing at those links.
+#
+# A commit that changes nothing in the app (docs only, the site only) makes
+# no new release; the site is still deployed. Run it by hand with "force"
+# to release anyway.
+#
+# Set up once, by the owner (docs/release.md):
+# - Settings > Pages > Source: GitHub Actions.
+# - Android signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD). Without them the release has
+#   no Android file: an app signed with a throwaway key could never be
+#   updated by the real one.
+# - Optional: variable RELEASE_REPO (owner/name of a public repository for
+#   the downloads, when this one is private) with secret RELEASE_TOKEN, and
+#   variable SITE_URL when the site has its own domain.
+name: release
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Release even if the app did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One release at a time, in commit order; never cancel one half-way.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+
+jobs:
+  plan:
+    name: version and what to build
+    # Only after a successful CI run of a push to main (not a pull request).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.plan.outputs.sha }}
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
+      tag: ${{ steps.plan.outputs.tag }}
+      release: ${{ steps.plan.outputs.release }}
+      release_repo: ${{ steps.plan.outputs.release_repo }}
+      site_url: ${{ steps.plan.outputs.site_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - id: plan
+        env:
+          FORCE: ${{ inputs.force || false }}
+          RELEASE_REPO: ${{ vars.RELEASE_REPO || github.repository }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version: *\([0-9][0-9.]*\).*/\1/p' app/pubspec.yaml)
+          [ -n "$version" ] || { echo "::error::No version in app/pubspec.yaml"; exit 1; }
+          # The build number only grows: it is the Android versionCode.
+          build=$RUN_NUMBER
+          tag="v${version}-build.${build}"
+
+          # Did the app change since the last release? Only these paths go
+          # into a build.
+          last=$(git tag --list 'v*' --sort=-creatordate | head -n1)
+          release=true
+          if [ "$FORCE" != "true" ] && [ -n "$last" ] &&
+             git diff --quiet "$last" HEAD -- app packages pubspec.yaml pubspec.lock; then
+            release=false
+            echo "::notice::The app did not change since $last; no new release, the site is still deployed."
+          fi
+
+          site_url=${SITE_URL:-"https://${OWNER}.github.io/${REPO_NAME}"}
+          {
+            echo "sha=$(git rev-parse HEAD)"
+            echo "version=$version"
+            echo "build=$build"
+            echo "tag=$tag"
+            echo "release=$release"
+            echo "release_repo=$RELEASE_REPO"
+            echo "site_url=${site_url%/}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Version $version, build $build, tag $tag, release: $release"
+
+  android:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - name: No signing key
+        if: env.HAS_KEY != 'true'
+        run: >
+          echo "::warning::The Android signing secrets are not set, so this
+          release has no Android file. See docs/release.md."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: actions/setup-java@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        if: env.HAS_KEY == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          keystore="$RUNNER_TEMP/upload.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          # Read by app/android/app/build.gradle.kts; never committed.
+          {
+            echo "storeFile=$keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > app/android/key.properties
+      - name: Build
+        if: env.HAS_KEY == 'true'
+        working-directory: app
+        env:
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter build apk --release --build-number="$BUILD"
+          flutter build appbundle --release --build-number="$BUILD"
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/Ayna-android.apk
+          cp build/app/outputs/bundle/release/app-release.aab ../dist/Ayna-android.aab
+      - name: Forget the key
+        if: always() && env.HAS_KEY == 'true'
+        run: rm -f "$RUNNER_TEMP/upload.jks" app/android/key.properties
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: dist-android
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  windows:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: app
+        shell: pwsh
+        env:
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          flutter pub get
+          flutter build windows --release --build-number=$env:BUILD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # The folder a person unzips: Ayna\Ayna.exe next to its DLLs and data.
+          $out = Join-Path $env:RUNNER_TEMP 'Ayna'
+          Copy-Item build\windows\x64\runner\Release $out -Recurse
+          Rename-Item (Join-Path $out 'device_auditor.exe') 'Ayna.exe'
+          New-Item -ItemType Directory ..\dist -Force | Out-Null
+          Compress-Archive -Path $out -DestinationPath ..\dist\Ayna-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  macos:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: app
+        env:
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter build macos --release --build-number="$BUILD"
+          mkdir -p ../dist
+          # The bundle's file name is what Finder shows; the bundle id and
+          # executable inside keep their internal names.
+          cp -R build/macos/Build/Products/Release/device_auditor.app "$RUNNER_TEMP/Ayna.app"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/Ayna.app" ../dist/Ayna-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  linux:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: app
+        env:
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter build linux --release --build-number="$BUILD"
+          # The folder a person unpacks: Ayna/ayna next to lib/ and data/.
+          cp -R build/linux/x64/release/bundle "$RUNNER_TEMP/Ayna"
+          mv "$RUNNER_TEMP/Ayna/device_auditor" "$RUNNER_TEMP/Ayna/ayna"
+          mkdir -p ../dist
+          tar -C "$RUNNER_TEMP" -czf ../dist/Ayna-linux-x64.tar.gz Ayna
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Built on every run, also when there is no new release: the Pages site
+  # is replaced as a whole and carries the web app.
+  web:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: app
+        env:
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          # No CDN: the app loads nothing from other sites. Base "/" for
+          # anyone who hosts the zip; the Pages job sets its own base.
+          flutter build web --release --no-web-resources-cdn --build-number="$BUILD"
+          mkdir -p ../dist
+          (cd build/web && zip -qr ../../../dist/Ayna-web.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-web
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-app
+          path: app/build/web/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: publish the release
+    needs: [plan, android, windows, macos, linux, web]
+    # Nothing is published when a build failed: a release is all or nothing
+    # (Android may be missing only for want of the signing key).
+    if: >-
+      !cancelled() &&
+      needs.plan.outputs.release == 'true' &&
+      !contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: dist-*
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          REPO: ${{ needs.plan.outputs.release_repo }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          SHA: ${{ needs.plan.outputs.sha }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          BUILD: ${{ needs.plan.outputs.build }}
+          SITE_URL: ${{ needs.plan.outputs.site_url }}
+          SOURCE_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum Ayna-* > SHA256SUMS.txt
+          latest="https://github.com/$REPO/releases/latest/download"
+          row() { [ -f "$2" ] && echo "| $1 | [$2]($latest/$2) |" || echo "| $1 | not in this release |"; }
+          {
+            echo "Ayna $VERSION, build $BUILD."
+            echo
+            echo "| Platform | Always the newest version |"
+            echo "| --- | --- |"
+            row "Android 10 or later (APK)" Ayna-android.apk
+            row "Google Play bundle (AAB)" Ayna-android.aab
+            row "Windows 10 or later, 64-bit" Ayna-windows-x64.zip
+            row "macOS" Ayna-macos.zip
+            row "Linux, 64-bit" Ayna-linux-x64.tar.gz
+            row "Web app, to host yourself" Ayna-web.zip
+            echo
+            echo "In the browser, without installing: $SITE_URL/app/"
+            echo
+            echo "The desktop builds are not signed yet: Windows SmartScreen and"
+            echo "macOS Gatekeeper warn before the first start. SHA256SUMS.txt"
+            echo "lists every file's checksum."
+            echo
+          } > ../notes.md
+          if [ "$REPO" = "$SOURCE_REPO" ]; then
+            target=(--target "$SHA" --generate-notes)
+          else
+            # A separate downloads repository has no copy of the commits.
+            echo "Source commit: $SOURCE_REPO@$SHA" >> ../notes.md
+            target=()
+          fi
+          gh release create "$TAG" ./* \
+            --repo "$REPO" \
+            --title "Ayna $VERSION (build $BUILD)" \
+            --notes-file ../notes.md \
+            --latest \
+            "${target[@]}"
+
+  pages:
+    name: deploy the site and the web app
+    needs: [plan, web, release]
+    if: >-
+      !cancelled() &&
+      needs.web.result == 'success' &&
+      needs.release.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-app
+          path: public/app
+      - name: Assemble
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          REPO: ${{ needs.plan.outputs.release_repo }}
+          SITE_URL: ${{ needs.plan.outputs.site_url }}
+        run: |
+          set -euo pipefail
+          cp -R site/. public/
+          # The web app lives under /app/ of the site's path.
+          path=$(printf '%s' "$SITE_URL" | sed -E 's#^https?://[^/]+##')
+          sed -i "s#<base href=\"/\">#<base href=\"$path/app/\">#" public/app/index.html
+          grep -q "<base href=\"$path/app/\">" public/app/index.html
+          # Buttons only for the files the newest release really has.
+          assets=$(gh release view --repo "$REPO" --json assets --jq '[.assets[].name] | join(",")' 2>/dev/null || true)
+          dart run app/tool/stamp_site.dart public/index.html \
+            --repository "$REPO" --assets "$assets" --web-app app/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

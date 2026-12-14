@@ -37,6 +37,13 @@ app keeps only the Kotlin and C++ that its platforms need.
 - Brand guide, pitch, store listing drafts and privacy policy drafts in
   English and Persian, and a static landing page (`site/`).
 
+### Releases (before any release)
+
+- Every commit to main that passes CI publishes a GitHub release for
+  Android, Windows, macOS, Linux and the web, with file names that never
+  change, so "latest" links always give the newest version; the site and
+  the web app are deployed to GitHub Pages (`docs/release.md`).
+
 ### Changes after the independent review (before any release)
 
 - Capture no longer skips a frame when the timer fires a little early.

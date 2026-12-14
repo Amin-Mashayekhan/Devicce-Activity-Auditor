@@ -1,9 +1,10 @@
 # Checks every push and pull request: formatting, static analysis, all test
 # suites, and a build for each platform the app targets.
 #
-# The Flutter version is pinned; raise it here and in docs/PROGRESS.md
-# together. No job has secrets and none publishes anything: signing and
-# releasing are done by the owner (docs/owner-tasks.md).
+# The Flutter version is pinned; raise it here, in release.yml and in
+# docs/PROGRESS.md together. No job here has secrets or publishes
+# anything. When this workflow passes on main, release.yml builds and
+# publishes the release (docs/release.md).
 name: ci
 
 on:
@@ -42,7 +43,7 @@ jobs:
       - name: Format
         run: >
           dart format --output=none --set-exit-if-changed
-          app/lib app/test app/integration_test
+          app/lib app/test app/integration_test app/tool
           packages/auditor_core/lib packages/auditor_core/test
           packages/auditor_lib/lib packages/auditor_lib/test
       - name: Analyze
@@ -104,7 +105,7 @@ jobs:
       - name: Build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}

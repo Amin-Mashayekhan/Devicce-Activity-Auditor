@@ -8,6 +8,21 @@ Ayna ("mirror" in Turkish, from Persian آینه) is the product name; the proje
 "Device Activity Auditor", and internal identifiers (`device_auditor`) keep
 that name until the owner chooses the final application id.
 
+## Download
+
+Always the newest version, built from `main` (`docs/release.md`):
+
+| Platform | Download |
+| --- | --- |
+| Android 10 or later | [Ayna-android.apk](../../releases/latest/download/Ayna-android.apk) |
+| Windows 10 or later, 64-bit | [Ayna-windows-x64.zip](../../releases/latest/download/Ayna-windows-x64.zip) |
+| macOS | [Ayna-macos.zip](../../releases/latest/download/Ayna-macos.zip) |
+| Linux, 64-bit | [Ayna-linux-x64.tar.gz](../../releases/latest/download/Ayna-linux-x64.tar.gz) |
+| Web | in the browser, from the project's GitHub Pages site at `/app/` |
+
+All releases: [Releases](../../releases). The desktop builds are not
+code-signed yet, so Windows and macOS warn before the first start.
+
 
 A visible, consent-based record of what happened on a device: pictures of
 the screen at an interval you choose and, on Android, the system's own list

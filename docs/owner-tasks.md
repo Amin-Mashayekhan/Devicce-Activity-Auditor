@@ -61,6 +61,10 @@ same id.
 
 ## 3. Publishing
 
+GitHub releases and the Pages site are published by
+`.github/workflows/release.yml` once you have set it up
+(`docs/release.md`): pushing to `main` is then the act of publishing.
+
 Uploading to a store, filling in its forms (including the declarations a
 store asks of an app that captures the screen), choosing countries and
 prices, and pressing "publish" are yours. Read the store's policy on

@@ -102,9 +102,57 @@ git add .
 git commit -m "Ayna 0.1.0"
 ```
 
-بعد یک مخزن **خصوصی** در GitHub بسازید و push کنید. CI (`.github/workflows/ci.yml`)
+بعد مخزن GitHub را بسازید و push کنید. CI (`.github/workflows/ci.yml`)
 تحلیل، همه‌ی آزمون‌ها و ساخت اندروید، وب، لینوکس و مک را انجام می‌دهد. اگر
 خواستید این مرحله را من انجام دهم، صریحاً بگویید.
+
+**عمومی یا خصوصی؟** فایل‌های Release و سایت Pages فقط در مخزن **عمومی** برای
+همه قابل دانلودند. اگر می‌خواهید کد خصوصی بماند، یک مخزن عمومیِ دوم فقط برای
+دانلودها بسازید و قدم ۶-ب را با گزینه‌ی «مخزن جدا» انجام دهید.
+
+## قدم ۶-ب — انتشار خودکار و لینک‌های همیشه‌به‌روز (یک بار)
+
+بعد از این قدم، هر کامیت روی `main` که CI را قبول شود، خودش برای اندروید،
+ویندوز، مک، لینوکس و وب نسخه می‌سازد و یک Release تازه منتشر می‌کند. اسم
+فایل‌ها ثابت است، پس این لینک‌ها همیشه آخرین نسخه را می‌دهند:
+
+```
+https://github.com/<owner>/<repo>/releases/latest/download/Ayna-android.apk
+https://github.com/<owner>/<repo>/releases/latest/download/Ayna-windows-x64.zip
+https://github.com/<owner>/<repo>/releases/latest/download/Ayna-macos.zip
+https://github.com/<owner>/<repo>/releases/latest/download/Ayna-linux-x64.tar.gz
+```
+
+و نسخه‌ی وب بدون نصب در `https://<owner>.github.io/<repo>/app/` باز می‌شود.
+دکمه‌های دانلود سایت هم خودکار به همین لینک‌ها وصل می‌شوند.
+
+1. در GitHub: **Settings > Pages > Source** را روی **GitHub Actions** بگذارید.
+2. کلید امضای قدم ۵ را به صورت base64 کپی کنید:
+   ```powershell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\keys\ayna-upload.jks")) | Set-Clipboard
+   ```
+3. در **Settings > Secrets and variables > Actions > New repository secret**
+   این چهار را بسازید: `ANDROID_KEYSTORE_BASE64` (همان متن کپی‌شده)،
+   `ANDROID_KEYSTORE_PASSWORD`، `ANDROID_KEY_ALIAS` (مثلاً `upload`) و
+   `ANDROID_KEY_PASSWORD`. بدون این‌ها هر نسخه فایل اندروید ندارد (عمداً: اپی
+   که با کلید موقت امضا شود، بعداً با کلید اصلی به‌روز نمی‌شود).
+4. فقط اگر کد خصوصی است (مخزن جدا): در بخش **Variables** متغیر
+   `RELEASE_REPO` را برابر `owner/اسم-مخزن-عمومی` بگذارید، و در **Secrets**
+   یک توکن fine-grained با دسترسی «Contents: read and write» فقط روی همان
+   مخزن را با اسم `RELEASE_TOKEN` اضافه کنید.
+5. اگر دامنه‌ی خودتان را برای سایت گذاشتید، متغیر `SITE_URL` را هم بگذارید
+   (مثلاً `https://ayna.app`).
+6. یک کامیت push کنید و در تب **Actions** اجرای `ci` و بعد `release` را ببینید.
+   اولین اجرا آزمون واقعی است؛ اگر جایی خطا داد، متن خطا را برای من بفرستید.
+
+کامیتی که فقط مستندات را عوض کند، نسخه‌ی تازه نمی‌سازد (سایت ولی به‌روز
+می‌شود). برای انتشار دستی: **Actions > release > Run workflow** با تیک «force».
+برای عوض کردن شماره‌ی نسخه (مثلاً `0.2.0`) خط `version:` در
+`app/pubspec.yaml` را عوض کنید. جزئیات: `docs/release.md`.
+
+**امضای نسخه‌های رایانه:** فایل ویندوز و مک هنوز امضای رسمی ندارند، پس
+SmartScreen ویندوز و Gatekeeper مک بار اول هشدار می‌دهند. گواهی امضای
+ویندوز و حساب Apple Developer هزینه دارند و تصمیمش با شماست.
 
 ## قدم ۷ — آزمون روی لینوکس و مک
 
@@ -130,8 +178,8 @@ git commit -m "Ayna 0.1.0"
 **بازارهای ایرانی (اختیاری):** کافه‌بازار و مایکت همان فایل APK/AAB امضاشده را
 می‌پذیرند؛ متن فارسی فروشگاه آماده است.
 
-**وب:** پوشه‌ی `app/build/web` (بعد از `flutter build web --no-web-resources-cdn`)
-روی هر میزبان ایستا با HTTPS کار می‌کند.
+**وب:** بعد از قدم ۶-ب، خودکار روی GitHub Pages در `/app/` است. برای میزبان
+دیگر، فایل `Ayna-web.zip` هر Release را روی هر میزبان ایستا با HTTPS بگذارید.
 
 ## قدم ۹ — سایت
 

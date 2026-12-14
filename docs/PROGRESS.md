@@ -65,6 +65,25 @@ right to left, correct plural forms, Western digits (the `ar` locale's
 default). **Not verified:** Arabic on an Android device (launcher name,
 notification), and a native speaker's reading of the Arabic texts.
 
+## Release automation (2026-12-14)
+
+`.github/workflows/release.yml`: after every commit to `main` that passes
+CI, a GitHub release with fixed file names (`Ayna-android.apk`,
+`Ayna-windows-x64.zip`, `Ayna-macos.zip`, `Ayna-linux-x64.tar.gz`,
+`Ayna-web.zip`, `SHA256SUMS.txt`), so `releases/latest/download/<file>`
+always gives the newest version; the site and the web app (at `/app/`)
+on GitHub Pages, with download buttons stamped for the files the newest
+release has (`app/tool/stamp_site.dart`). No Android file without the
+signing secrets. Details and setup: `docs/release.md`.
+
+Verified locally: the workflow files parse and their references hold;
+the release decision in a scratch git repository; the Pages assembly
+served from a sub-path (web app loads, nothing from other sites); the
+button stamping (`app/test/stamp_site_test.dart`, 5 tests, and by eye).
+**Not verified:** the workflow has never run (no GitHub repository yet);
+the Windows, macOS and Linux packaging steps; the signed Android build in
+CI.
+
 ## Automated checks (run on 2026-12-08)
 
 | Check | Command | Result |
@@ -72,7 +91,7 @@ notification), and a native speaker's reading of the Arabic texts.
 | Analysis, infos included | `flutter analyze` (root) | no issues; `dart format` changes nothing |
 | Rules (pure Dart) | `(cd packages/auditor_core && dart test)` | 91 passed |
 | State, storage, screens | `(cd packages/auditor_lib && flutter test)` | 276 passed (the layout sweep now includes Arabic) |
-| Platform glue | `(cd app && flutter test)` | 46 passed, 1 skipped on Windows by design (the hard-kill test of a hung screenshot tool; Windows has one kind of kill) |
+| Platform glue | `(cd app && flutter test)` | 51 passed (2026-12-14), 1 skipped on Windows by design (the hard-kill test of a hung screenshot tool; Windows has one kind of kill) |
 | Kotlin rules (shared golden cases) | `cd app/android && ./gradlew :app:testDebugUnitTest` | 9 passed (`CaptureRulesTest` 4, `UsageRulesTest` 5) |
 
 Builds: `flutter build apk --debug`, `flutter build apk --release` (signed
