@@ -314,6 +314,10 @@ void main() {
       countAfterStop,
       reason: 'nothing is captured after Stop',
     );
+    // That timing check never removes itself, so it would fire again at the
+    // next frame report, after the handler is restored, and fail a test whose
+    // steps all passed. Frame timings are not needed past this point.
+    tester.binding.platformDispatcher.onReportTimings = null;
     FlutterError.onError = reportError;
   });
 }

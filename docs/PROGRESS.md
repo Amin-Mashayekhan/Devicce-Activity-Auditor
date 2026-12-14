@@ -11,9 +11,10 @@ The Flutter app is complete for its first version on Android, the web,
 Windows, Linux and macOS (iOS is out of scope, `docs/decisions/0002`). An
 independent review found 14 problems; all have been fixed and the fixes have
 tests (list below). The rules, state and screens are covered by automated
-tests. Windows was verified end to end in the real app. The Android capture
-path, the browser's screen sharing, Linux and macOS have **not** been run
-end to end; see "Not verified".
+tests. Windows and the Android 15 emulator were verified end to end in the
+real app (capture included). The browser's screen sharing, Linux, macOS
+and a real Android phone have **not** been run end to end; see
+"Not verified".
 
 ## Name and brand (2026-12-08)
 
@@ -111,17 +112,13 @@ shown. Each was broken by hand, seen to fail, and restored.
 | --- | --- | --- |
 | Windows | `dart run tool/e2e.dart windows integration_test/app_flow_test.dart` | **passed**: disclosure, PIN twice, Start, a sealed capture on disk (`DAA1`, not a readable picture), opened with the key to a non-blank picture of the stated size, pictures tab and viewer, title starts with ● while capturing and not after Stop, lock, wrong PIN, right PIN, nothing captured after Stop |
 | Windows | `dart run tool/e2e.dart windows integration_test/desktop_capture_test.dart` | **passed**: 1920x1080 primary screen, 79 ms per picture at 50 % |
-| Android 15 emulator | `dart run tool/e2e.dart emulator-5554 integration_test/app_flow_test.dart` | **passed up to Start**: install, disclosure, PIN typed twice, passcode file written through the real stores, the PIN in no written file. Then Android asked to allow notifications and the run waited for a person: the consent questions were deliberately not answered by an automated helper (see below) |
+| Android 15 emulator | `dart run tool/e2e.dart emulator-5554 integration_test/app_flow_test.dart` | **passed** (2026-12-14, fresh install of the Ayna build with three languages, 37 s): disclosure, PIN typed twice, passcode file written through the real stores, the PIN in no written file, Start, a sealed WebP capture on disk (not a readable picture), opened with the key to a non-blank picture of the stated size, pictures tab and viewer, Stop, lock, wrong PIN, right PIN, nothing captured after Stop. Android's two questions (notifications; Entire screen, Start) were answered by a person on the emulator, not by a script. The first runs of that day failed only after the last step, on Flutter's first-frame timing check firing after the test restored its error handler; the test now turns frame-timing reports off before that restore |
 | Browser (the app's built-in browser pane, `app/build/web` served on localhost) | by hand | **passed**: disclosure first, PIN typed twice (a mismatch is caught and set-up restarts), home screen; settings show no pattern and no fingerprint; IndexedDB holds `passcodes.json` with 600,000 rounds and no plain PIN, no captures; a reload comes back locked; a wrong PIN is refused with the tries left; the right PIN opens. That browser refuses screen sharing, and the app said "Permission was not given" and stayed off |
 
 ## Not verified
 
-- **Android, capture end to end.** The system's notification and
-  screen-sharing questions must be answered by a person. Pre-granting them
-  with `adb` (as `docs/manual-test-checklist.md` shows) is the owner's call
-  on the owner's device; the agent's attempt to do it was refused by its
-  permission checks, and it did not work around that. To finish this check,
-  run the Android command above and answer both questions on the emulator. Not checked: the
+- **Android beyond the automated flow.** The flow above passed on the
+  emulator; a real phone has not been tried. Not checked: the
   notification and its Stop button, capture with the app closed, screen off,
   protected windows black, retention while closed, the usage list, the
   fingerprint prompt, the recent-apps cover, Arabic and Persian on a device.
