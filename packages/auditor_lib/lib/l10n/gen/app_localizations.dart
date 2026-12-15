@@ -487,7 +487,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeExplainAndroid.
   ///
   /// In en, this message translates to:
-  /// **'Android will ask for permission to capture the screen. Choose the entire screen. A sign in the status bar and a notification stay visible for as long as capture is on. When the screen is locked, Android may end the capture; it never restarts by itself.'**
+  /// **'Android will ask for permission to capture the whole screen. A sign in the status bar and a notification stay visible for as long as capture is on. When the screen is locked, Android may end the capture; it never restarts by itself.'**
   String get homeExplainAndroid;
 
   /// No description provided for @homeExplainBrowser.

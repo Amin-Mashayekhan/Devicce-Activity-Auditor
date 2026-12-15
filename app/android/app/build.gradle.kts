@@ -18,7 +18,7 @@ if (hasReleaseKey) {
 }
 
 android {
-    namespace = "com.example.device_auditor"
+    namespace = "app.ayna"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
     defaultConfig {
         // A placeholder. The owner chooses the final id before the first
         // release; it cannot be changed after publishing (docs/owner-tasks.md).
-        applicationId = "com.example.device_auditor"
+        applicationId = "app.ayna"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Android 10. The capture service uses the foreground-service type

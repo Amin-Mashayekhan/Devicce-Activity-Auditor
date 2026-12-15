@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import java.io.File
 import org.json.JSONArray

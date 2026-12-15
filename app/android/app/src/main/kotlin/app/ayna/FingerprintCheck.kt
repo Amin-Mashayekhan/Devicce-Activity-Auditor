@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import android.app.Activity
 import android.hardware.biometrics.BiometricManager

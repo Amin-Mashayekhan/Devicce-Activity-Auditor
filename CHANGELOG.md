@@ -20,6 +20,10 @@ app keeps only the Kotlin and C++ that its platforms need.
   Waiting times after wrong tries, automatic lock when the app is out of
   sight. A forgotten PIN can only be answered by deleting everything.
 - A disclosure at first start; capture never starts by itself.
+- Application id `app.ayna` on every platform.
+- Android 14 and later offer only the whole screen when capture starts. Choosing
+  "a single app" used to bring that app to the front and the capture then
+  failed to start.
 - English, Arabic and Persian (Arabic and Persian right to left), light and
   dark, phone to desktop layouts.
 - No network use. The Android app has no network permission and is excluded

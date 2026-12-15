@@ -20,18 +20,19 @@ dart run tool/e2e.dart windows integration_test/app_flow_test.dart
 the test refuses to run on an install that has data):
 
 ```
-adb uninstall com.example.device_auditor
+adb uninstall app.ayna
 dart run tool/e2e.dart <device id> integration_test/app_flow_test.dart
 ```
 
 When the test taps Start, Android asks two questions that only a person (or
-`adb`) can answer: allow notifications, and share the entire screen. Answer
-them on the device within three minutes. To skip the questions on a test
+`adb`) can answer: allow notifications, and start recording (from Android 14
+the app asks for the entire screen only, so there is no choice to make).
+Answer them on the device within ten minutes. To skip the questions on a test
 device, install once, then:
 
 ```
-adb shell pm grant com.example.device_auditor android.permission.POST_NOTIFICATIONS
-adb shell appops set com.example.device_auditor PROJECT_MEDIA allow
+adb shell pm grant app.ayna android.permission.POST_NOTIFICATIONS
+adb shell appops set app.ayna PROJECT_MEDIA allow
 ```
 
 `app_flow_test` goes through: disclosure, PIN typed twice, Start, a capture
@@ -77,7 +78,7 @@ Tick with the date and the device.
       allow notifications.
 - [ ] Persian: layout is right-to-left, digits are Persian, nothing is cut
       off at the largest font size.
-- [ ] `adb shell dumpsys package com.example.device_auditor | grep INTERNET`
+- [ ] `adb shell dumpsys package app.ayna | grep INTERNET`
       prints nothing.
 
 ### Browser (Chrome, Edge, Firefox)

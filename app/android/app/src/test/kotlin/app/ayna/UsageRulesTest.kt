@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import android.app.usage.UsageEvents
 import org.junit.Assert.assertEquals

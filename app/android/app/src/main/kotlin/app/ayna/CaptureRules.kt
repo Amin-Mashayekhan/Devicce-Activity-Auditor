@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 /**
  * The rules the Android side shares with the Dart core: how a stored capture

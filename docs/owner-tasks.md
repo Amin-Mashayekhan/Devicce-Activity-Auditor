@@ -3,18 +3,22 @@
 These are decisions or actions that cannot be undone, cost money, or speak
 for you in public. No agent or script in this repository does them.
 
-## 1. Choose the final application id (before the first release)
+## 1. Application id: chosen, `app.ayna` (2026-12-14)
 
-The id is a placeholder: `com.example.device_auditor`. It appears in:
+The owner chose `app.ayna`. It is in:
 
 - `app/android/app/build.gradle.kts` (`namespace`, `applicationId`)
-- the folder `app/android/app/src/main/kotlin/com/example/device_auditor/`
-  and the `package` line of the files in it
+- the folder `app/android/app/src/main/kotlin/app/ayna/` and the `package`
+  line of the files in it (and the same under `src/test/`)
 - `app/linux/CMakeLists.txt` (`APPLICATION_ID`)
 - `app/macos/Runner/Configs/AppInfo.xcconfig` (`PRODUCT_BUNDLE_IDENTIFIER`)
+  and `Runner.xcodeproj` (the tests' bundle id)
 
 Once an app is published under an id, the id cannot be changed; a new id is a
-new app to every store and every device. Choose a domain you control.
+new app to every store and every device. Before the first upload, check that
+no store already has an app under `app.ayna`. The internal Dart package name
+(`device_auditor`) and its channel names are not shown anywhere and stay.
+
 
 ## 1a. Confirm the name and the brand
 

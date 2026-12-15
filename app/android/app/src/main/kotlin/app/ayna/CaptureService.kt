@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import android.app.KeyguardManager
 import android.app.Notification
@@ -402,8 +402,8 @@ class CaptureService : Service() {
     }
 
     companion object {
-        const val ACTION_START = "com.example.device_auditor.capture.START"
-        const val ACTION_STOP = "com.example.device_auditor.capture.STOP"
+        const val ACTION_START = "app.ayna.capture.START"
+        const val ACTION_STOP = "app.ayna.capture.STOP"
         const val EXTRA_RESULT_CODE = "resultCode"
         const val EXTRA_RESULT_DATA = "resultData"
         const val EXTRA_INTERVAL = "intervalSeconds"

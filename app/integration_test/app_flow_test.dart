@@ -15,8 +15,8 @@
 // system's two questions (notifications, screen sharing) cannot be answered
 // from inside the app; on a test device they are answered beforehand:
 //
-//   adb shell pm grant com.example.device_auditor android.permission.POST_NOTIFICATIONS
-//   adb shell appops set com.example.device_auditor PROJECT_MEDIA allow
+//   adb shell pm grant app.ayna android.permission.POST_NOTIFICATIONS
+//   adb shell appops set app.ayna PROJECT_MEDIA allow
 //
 // It needs a screen that is on, so it is run by hand.
 
@@ -212,8 +212,9 @@ void main() {
       tester,
       () => _captureFiles(support).any((f) => !f.path.endsWith('.tmp')),
       what: 'the first stored capture',
-      // On Android the system's questions are answered in between.
-      timeout: const Duration(minutes: 3),
+      // On Android a person answers the system's two questions in between,
+      // and has to notice them first.
+      timeout: const Duration(minutes: 10),
     );
     expect(find.text(l10n.homeCaptureOn), findsOneWidget);
     if (Platform.isWindows) {

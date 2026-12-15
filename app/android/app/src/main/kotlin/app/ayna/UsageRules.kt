@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 /**
  * Which of the system's usage events the app reads, and what it calls them.

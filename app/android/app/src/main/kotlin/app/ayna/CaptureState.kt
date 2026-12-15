@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import android.content.Context
 import android.os.Handler

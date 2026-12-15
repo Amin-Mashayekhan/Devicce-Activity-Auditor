@@ -50,6 +50,28 @@ internet permission; its permissions are the foreground service (media
 projection), notifications, usage access, boot completed and biometric,
 plus the build's own non-exported-receiver permission.
 
+## Application id and developer (2026-12-14)
+
+The owner confirmed the name Ayna and chose the id `app.ayna`, now on
+Android (namespace, applicationId, Kotlin package `app.ayna`, the capture
+service's intent actions), Linux, macOS and in Windows' version
+information. The developer's details come from the owner's project Salaat
+Not yet run end to end under the new id. Of the runs on 2026-12-14 that
+installed `app.ayna`, most stopped at Android's notification question,
+which nobody answered in time (the test now waits 10 minutes for it). One
+got an answer, and "A single app" was chosen on the screen-sharing
+question; that found a fault: Android brought the chosen app to the front,
+Ayna received the answer in the background, and Android 15 refused to start
+the capture service ("Background started FGS: Disallowed"). The app
+reported a failed start; it did not crash. Fixed: from Android 14 the app
+asks for the whole screen only
+(`MediaProjectionConfig.createConfigForDefaultDisplay()`), so the system
+offers no choice of app, and the Start screen's text no longer says "choose
+the entire screen". The fix compiles and installs; the two runs after it
+(2026-12-14 and 2026-12-15) again waited at the notification question with
+nobody to answer, so the fix has not been seen working yet. The run under the old id passed the same day;
+see "End to end".
+
 ## Three languages (2026-12-08)
 
 English, Arabic and Persian. Arabic was added as `app_ar.arb` (with all six

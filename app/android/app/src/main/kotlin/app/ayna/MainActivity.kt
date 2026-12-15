@@ -1,4 +1,4 @@
-package com.example.device_auditor
+package app.ayna
 
 import android.Manifest
 import android.app.Activity
@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
@@ -222,10 +223,20 @@ class MainActivity : FlutterActivity() {
             return
         }
         try {
-            startActivityForResult(
-                getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent(),
-                REQUEST_PROJECTION,
-            )
+            val manager = getSystemService(MediaProjectionManager::class.java)
+            // Ayna records the whole screen. From Android 14 the system would
+            // also offer "a single app"; choosing it brings that app to the
+            // front before Ayna gets the answer, and Android then refuses to
+            // start the capture service from the background. So only the
+            // whole screen is offered; the person still has to agree.
+            val ask = if (Build.VERSION.SDK_INT >= 34) {
+                manager.createScreenCaptureIntent(
+                    MediaProjectionConfig.createConfigForDefaultDisplay(),
+                )
+            } else {
+                manager.createScreenCaptureIntent()
+            }
+            startActivityForResult(ask, REQUEST_PROJECTION)
         } catch (e: Exception) {
             finishStart("failed")
         }

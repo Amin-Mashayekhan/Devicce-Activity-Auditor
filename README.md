@@ -110,9 +110,9 @@ dart run tool/make_brand_assets.dart
 
 ## Before a release
 
-`docs/owner-tasks.md`: the application id is a placeholder, there is no
-release signing key, and the name has not been checked for trademarks or
-domains. All three are the owner's to decide. The same list, step by step
+`docs/owner-tasks.md`: there is no release signing key yet, and the name
+(Ayna, application id `app.ayna`) has not been checked for trademarks or
+domains. Both are the owner's to do. The same list, step by step
 and in Persian: `docs/owner-steps-fa.md`.
 
 The app speaks English, Arabic and Persian.
