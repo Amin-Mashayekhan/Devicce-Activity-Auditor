@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "Ayna" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "device_auditor" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Mohammad Amin Mashayekhan. MIT licence." "\0"
             VALUE "OriginalFilename", "device_auditor.exe" "\0"
             VALUE "ProductName", "Ayna" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

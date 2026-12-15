@@ -170,3 +170,7 @@ The same details, in the app's three languages, are on the app's
 "Developer, contact and support" page; they are kept in one file,
 `packages/auditor_lib/lib/src/features/about/domain/project_info.dart`.
 
+## Licence
+
+[MIT](LICENSE). The Vazirmatn font keeps its SIL Open Font License
+(`packages/auditor_lib/assets/fonts/OFL.txt`).

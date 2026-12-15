@@ -66,6 +66,10 @@ shows every value and copies the card number without spaces; Persian shows
 the Persian name; the layout sweep opens it in three languages, six sizes;
 the values have the expected shapes. The README, site footer, privacy
 policy and store listings name the developer and the contact e-mail.
+The licence is MIT (owner's choice): `LICENSE` is Salaat's file, same
+holder and year; the Windows and macOS copyright lines and the developer
+page name it, and a screen test checks the page shows it.
+
 Not yet run end to end under the new id. Of the runs on 2026-12-14 that
 installed `app.ayna`, most stopped at Android's notification question,
 which nobody answered in time (the test now waits 10 minutes for it). One

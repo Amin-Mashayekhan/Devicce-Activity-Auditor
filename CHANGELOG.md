@@ -27,6 +27,8 @@ app keeps only the Kotlin and C++ that its platforms need.
 - Android 14 and later offer only the whole screen when capture starts. Choosing
   "a single app" used to bring that app to the front and the capture then
   failed to start.
+- Released under the MIT licence (`LICENSE`). The Vazirmatn font keeps its
+  SIL Open Font License.
 - English, Arabic and Persian (Arabic and Persian right to left), light and
   dark, phone to desktop layouts.
 - No network use. The Android app has no network permission and is excluded

@@ -11,4 +11,4 @@ PRODUCT_NAME = device_auditor
 PRODUCT_BUNDLE_IDENTIFIER = app.ayna
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 Mohammad Amin Mashayekhan. MIT licence.

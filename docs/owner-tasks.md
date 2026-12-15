@@ -25,6 +25,10 @@ project Salaat) are in one file,
 in the README, the site, the privacy policy and the store listings. Still
 open: an address and jurisdiction, a domain and the policy's date.
 
+Licence: MIT, as the owner chose (2026-12-14). `LICENSE` is Salaat's file,
+same holder and year. The Windows and macOS copyright lines and the app's
+"Developer, contact and support" page say so. The bundled Vazirmatn font
+keeps its SIL Open Font License (`packages/auditor_lib/assets/fonts/OFL.txt`).
 
 ## 1a. Confirm the name and the brand
 
