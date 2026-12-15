@@ -14,6 +14,8 @@ const Set<String> _sameInBothAllowed = {
   // "{width} × {height} · {size}": only placeholders and two symbols; the
   // numbers in it are formatted for the language before they arrive.
   'viewerInfo',
+  // "GitHub": a brand name, written the same in every language.
+  'projectContactGithub',
 };
 
 Map<String, String> _messages(String path) {

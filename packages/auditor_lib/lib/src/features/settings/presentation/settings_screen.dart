@@ -3,6 +3,7 @@ import 'package:auditor_lib/src/app/app_info.dart';
 import 'package:auditor_lib/src/core/platform/platform_providers.dart';
 import 'package:auditor_lib/src/core/ui/app_theme.dart';
 import 'package:auditor_lib/src/core/ui/formatters.dart';
+import 'package:auditor_lib/src/features/about/presentation/project_screen.dart';
 import 'package:auditor_lib/src/features/capture/application/capture_controller.dart';
 import 'package:auditor_lib/src/features/gallery/application/captures_provider.dart';
 import 'package:auditor_lib/src/features/lock/application/lock_controller.dart';
@@ -665,6 +666,15 @@ class _AboutSection extends ConsumerWidget {
           leading: const Icon(Icons.info_outline),
           title: Text(l10n.appTitle),
           subtitle: Text(l10n.aboutVersion(appVersion)),
+        ),
+        ListTile(
+          leading: const Icon(Icons.volunteer_activism_outlined),
+          title: Text(l10n.projectOpenTitle),
+          subtitle: Text(l10n.projectOpenHelp),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const ProjectScreen()),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Insets.m),

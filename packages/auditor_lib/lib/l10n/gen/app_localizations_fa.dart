@@ -824,4 +824,97 @@ class AppLocalizationsFa extends AppLocalizations {
   String sizeGb(String value) {
     return '$value گیگابایت';
   }
+
+  @override
+  String get projectOpenTitle => 'سازنده، راه تماس و حمایت';
+
+  @override
+  String get projectOpenHelp =>
+      'چه کسی آینا را می‌سازد، چطور با او تماس بگیرید و چطور از آن حمایت کنید.';
+
+  @override
+  String get projectScreenTitle => 'سازنده و حمایت';
+
+  @override
+  String get projectAuthorTitle => 'درباره‌ی سازنده';
+
+  @override
+  String get projectAuthorIntro =>
+      'آینا را یک توسعه‌دهنده‌ی مستقل می‌سازد و نگهداری می‌کند. برای گزارش مشکل، پیشنهاد یا همکاری با من در تماس باشید.';
+
+  @override
+  String get projectContactName => 'نام';
+
+  @override
+  String get projectContactGithub => 'GitHub';
+
+  @override
+  String get projectContactTelegram => 'تلگرام';
+
+  @override
+  String get projectContactEmail => 'ایمیل';
+
+  @override
+  String get projectContactPhone => 'موبایل';
+
+  @override
+  String get projectPhoneNote =>
+      'تماس و پیامک فقط از داخل ایران. از خارج از ایران فقط تلگرام.';
+
+  @override
+  String get projectCopy => 'کپی';
+
+  @override
+  String get projectCopied => 'کپی شد.';
+
+  @override
+  String get projectCopyFailed => 'رونوشت انجام نشد.';
+
+  @override
+  String get supportTitle => 'حمایت مالی';
+
+  @override
+  String get supportIntro =>
+      'اگر آینا برایتان مفید است و خواستید از ادامه‌ی توسعه‌ی آن حمایت کنید، از یکی از راه‌های زیر استفاده کنید. حمایت کاملاً اختیاری است و از هر مبلغی سپاسگزارم.';
+
+  @override
+  String get supportAvailableIn => 'قابل استفاده در:';
+
+  @override
+  String get supportCardTitle => 'کارت بانکی ایران';
+
+  @override
+  String get supportCardCountries =>
+      'فقط ایران: کارت‌های بانکی ایرانی عضو شبکه‌ی شتاب. از خارج از ایران با این کارت نمی‌شود پرداخت کرد؛ از رمزارز استفاده کنید.';
+
+  @override
+  String get supportCardNumberLabel => 'شماره‌ی کارت';
+
+  @override
+  String get supportCryptoTitle => 'رمزارز USDT (تتر)';
+
+  @override
+  String get supportCryptoCountries =>
+      'همه‌ی کشورها: از هر جا که کیف پول یا صرافی رمزارز در دسترس باشد، بدون نیاز به کارت بانکی.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'شبکه';
+
+  @override
+  String get supportCryptoNetworkValue => 'BEP20 (BNB Smart Chain یا BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'آدرس کیف پول';
+
+  @override
+  String get supportCryptoWarning =>
+      'فقط USDT را از طریق شبکه‌ی BEP20 بفرستید. ارسال رمزارز دیگر یا ارسال از شبکه‌ی دیگر به این آدرس باعث از دست رفتن مبلغ می‌شود.';
+
+  @override
+  String get supportCheckNote =>
+      'پیش از پرداخت، شماره یا آدرس را با نشانی رسمی پروژه در GitHub هم تطبیق دهید. ممنون از حمایت شما.';
+
+  @override
+  String get projectLicenceNote =>
+      'این برنامه با مجوز MIT منتشر شده است: می‌توانید آزادانه از آن استفاده کنید، آن را تغییر دهید و پخش کنید.';
 }

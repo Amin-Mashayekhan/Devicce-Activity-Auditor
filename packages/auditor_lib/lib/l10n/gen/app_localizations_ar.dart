@@ -863,4 +863,97 @@ class AppLocalizationsAr extends AppLocalizations {
   String sizeGb(String value) {
     return '$value غ.ب';
   }
+
+  @override
+  String get projectOpenTitle => 'المطوّر والتواصل والدعم';
+
+  @override
+  String get projectOpenHelp => 'من يصنع آينا، وكيف تتواصل معه، وكيف تدعمه.';
+
+  @override
+  String get projectScreenTitle => 'المطوّر والدعم';
+
+  @override
+  String get projectAuthorTitle => 'عن المطوّر';
+
+  @override
+  String get projectAuthorIntro =>
+      'يطوّر آينا ويصونه مطوّر مستقل. تواصل معه للإبلاغ عن مشكلة أو لاقتراح فكرة أو للتعاون.';
+
+  @override
+  String get projectContactName => 'الاسم';
+
+  @override
+  String get projectContactGithub => 'GitHub';
+
+  @override
+  String get projectContactTelegram => 'تيليجرام';
+
+  @override
+  String get projectContactEmail => 'البريد الإلكتروني';
+
+  @override
+  String get projectContactPhone => 'الجوال';
+
+  @override
+  String get projectPhoneNote =>
+      'المكالمات والرسائل النصية من داخل إيران فقط. من خارج إيران استخدم تيليجرام فقط.';
+
+  @override
+  String get projectCopy => 'نسخ';
+
+  @override
+  String get projectCopied => 'تم النسخ.';
+
+  @override
+  String get projectCopyFailed => 'تعذر النسخ.';
+
+  @override
+  String get supportTitle => 'ادعم المشروع';
+
+  @override
+  String get supportIntro =>
+      'إذا كان آينا مفيدًا لك وتود مساعدته على مواصلة النمو، فيمكنك استخدام إحدى الطرق أدناه. الدعم اختياري تمامًا وأي مبلغ موضع تقدير.';
+
+  @override
+  String get supportAvailableIn => 'يمكن استخدامها في:';
+
+  @override
+  String get supportCardTitle => 'بطاقة مصرفية إيرانية';
+
+  @override
+  String get supportCardCountries =>
+      'إيران فقط: بطاقات المصارف الإيرانية على شبكة Shetab. لا يمكن الدفع بها من خارج إيران؛ استخدم خيار العملة المشفرة بدلًا منها.';
+
+  @override
+  String get supportCardNumberLabel => 'رقم البطاقة';
+
+  @override
+  String get supportCryptoTitle => 'العملة المشفرة USDT (تيثر)';
+
+  @override
+  String get supportCryptoCountries =>
+      'كل الدول: من أي مكان تتوفر فيه محفظة عملات مشفرة أو منصة تداول، دون الحاجة إلى بطاقة مصرفية.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'الشبكة';
+
+  @override
+  String get supportCryptoNetworkValue =>
+      'BEP20 (BNB Smart Chain، وتسمى أيضًا BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'عنوان المحفظة';
+
+  @override
+  String get supportCryptoWarning =>
+      'أرسل USDT فقط عبر شبكة BEP20. إرسال عملة أخرى أو استخدام شبكة أخرى إلى هذا العنوان يؤدي إلى ضياع المبلغ.';
+
+  @override
+  String get supportCheckNote =>
+      'قبل الدفع، قارن الرقم أو العنوان بالصفحة الرسمية للمشروع على GitHub. شكرًا لدعمك.';
+
+  @override
+  String get projectLicenceNote =>
+      'يُنشر هذا التطبيق برخصة MIT: يمكنك استخدامه وتعديله ومشاركته بحرية.';
 }

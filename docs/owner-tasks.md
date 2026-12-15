@@ -19,6 +19,12 @@ new app to every store and every device. Before the first upload, check that
 no store already has an app under `app.ayna`. The internal Dart package name
 (`device_auditor`) and its channel names are not shown anywhere and stay.
 
+The developer's name, contact and support details (taken from the owner's
+project Salaat) are in one file,
+`packages/auditor_lib/lib/src/features/about/domain/project_info.dart`, and
+in the README, the site, the privacy policy and the store listings. Still
+open: an address and jurisdiction, a domain and the policy's date.
+
 
 ## 1a. Confirm the name and the brand
 

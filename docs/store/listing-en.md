@@ -64,7 +64,7 @@ PERMISSIONS, AND WHY
 
 Ayna is also available as a web page and for desktop; those versions differ from Android and say so.
 
-Ayna is the Turkish word for "mirror", from Persian āyene. [OWNER: developer name and contact email]
+Ayna is the Turkish word for "mirror", from Persian āyene. Developer: Mohammad Amin Mashayekhan, amin.mashayekhan@gmail.com.
 ```
 
 ## Visible-recording disclosure (to show in the listing and in the first-start screen)

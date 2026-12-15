@@ -4,6 +4,7 @@ import 'package:auditor_lib/src/core/platform/document_store.dart';
 import 'package:auditor_lib/src/core/platform/platform_capabilities.dart';
 import 'package:auditor_lib/src/core/platform/screen_capture_service.dart';
 import 'package:auditor_lib/src/core/platform/system_services.dart';
+import 'package:auditor_lib/src/features/about/domain/project_info.dart';
 import 'package:auditor_lib/src/features/gallery/presentation/viewer_screen.dart';
 import 'package:auditor_lib/src/features/settings/application/settings_controller.dart';
 import 'package:flutter/material.dart';
@@ -460,6 +461,87 @@ void main() {
       expect(copied, isNot(contains('cap1_')));
       expect(find.text(l10n.diagnosticsCopied), findsOneWidget);
     });
+
+    testApp('the developer page shows every way to reach and support them', (
+      tester,
+    ) async {
+      final copied = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied.add((call.arguments as Map)['text'] as String);
+          }
+          return null;
+        },
+      );
+      final app = TestApp();
+      await app.pump(tester);
+      await openTab(tester, l10n.navSettings);
+      await reveal(tester, find.text(l10n.projectOpenTitle));
+      await tester.tap(find.text(l10n.projectOpenTitle));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.projectScreenTitle), findsOneWidget);
+      for (final value in [
+        ProjectInfo.authorNameLatin,
+        ProjectInfo.authorGithub,
+        ProjectInfo.authorTelegram,
+        ProjectInfo.authorEmail,
+        ProjectInfo.authorPhone,
+        ProjectInfo.bankCardGrouped,
+        ProjectInfo.usdtAddress,
+      ]) {
+        await bringIntoView(tester, find.text(value));
+        expect(find.text(value), findsOneWidget, reason: value);
+      }
+      expect(find.text(l10n.projectLicenceNote), findsOneWidget);
+
+      // The card is shown in groups of four and copied without spaces.
+      await bringIntoView(tester, find.text(ProjectInfo.bankCardGrouped));
+      final cardRow = find.ancestor(
+        of: find.text(ProjectInfo.bankCardGrouped),
+        matching: find.byType(ListTile),
+      );
+      await tester.tap(
+        find.descendant(
+          of: cardRow,
+          matching: find.byTooltip(l10n.projectCopy),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(copied.last, ProjectInfo.bankCard);
+      expect(find.text(l10n.projectCopied), findsOneWidget);
+
+      await bringIntoView(tester, find.text(ProjectInfo.usdtAddress));
+      final addressRow = find.ancestor(
+        of: find.text(ProjectInfo.usdtAddress),
+        matching: find.byType(ListTile),
+      );
+      await tester.tap(
+        find.descendant(
+          of: addressRow,
+          matching: find.byTooltip(l10n.projectCopy),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(copied.last, ProjectInfo.usdtAddress);
+    });
+
+    testApp(
+      'in Persian the developer page writes the name in Persian letters',
+      (tester) async {
+        final fa = l10nFor(AppLanguage.persian);
+        final app = TestApp(language: AppLanguage.persian);
+        await app.pump(tester);
+        await openTab(tester, fa.navSettings);
+        await reveal(tester, find.text(fa.projectOpenTitle));
+        await tester.tap(find.text(fa.projectOpenTitle));
+        await tester.pumpAndSettle();
+        expect(find.text(ProjectInfo.authorNameFa), findsOneWidget);
+        expect(find.text(ProjectInfo.authorNameLatin), findsNothing);
+      },
+    );
 
     testApp('fingerprint is offered only when one is enrolled', (tester) async {
       final app = TestApp();

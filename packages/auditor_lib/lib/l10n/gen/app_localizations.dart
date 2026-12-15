@@ -1257,6 +1257,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} GB'**
   String sizeGb(String value);
+
+  /// No description provided for @projectOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer, contact and support'**
+  String get projectOpenTitle;
+
+  /// No description provided for @projectOpenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Who makes Ayna, how to reach them, and how to support it.'**
+  String get projectOpenHelp;
+
+  /// No description provided for @projectScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer and support'**
+  String get projectScreenTitle;
+
+  /// No description provided for @projectAuthorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the developer'**
+  String get projectAuthorTitle;
+
+  /// No description provided for @projectAuthorIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayna is made and maintained by an independent developer. Get in touch to report a problem, suggest something or work together.'**
+  String get projectAuthorIntro;
+
+  /// No description provided for @projectContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get projectContactName;
+
+  /// No description provided for @projectContactGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get projectContactGithub;
+
+  /// No description provided for @projectContactTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get projectContactTelegram;
+
+  /// No description provided for @projectContactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get projectContactEmail;
+
+  /// No description provided for @projectContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get projectContactPhone;
+
+  /// No description provided for @projectPhoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and text messages only from Iran. From outside Iran, please use Telegram.'**
+  String get projectPhoneNote;
+
+  /// No description provided for @projectCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get projectCopy;
+
+  /// No description provided for @projectCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get projectCopied;
+
+  /// No description provided for @projectCopyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy.'**
+  String get projectCopyFailed;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the project'**
+  String get supportTitle;
+
+  /// No description provided for @supportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If Ayna is useful to you and you would like to help it keep growing, you can use one of the ways below. Support is entirely optional and any amount is appreciated.'**
+  String get supportIntro;
+
+  /// No description provided for @supportAvailableIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be used in:'**
+  String get supportAvailableIn;
+
+  /// No description provided for @supportCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian bank card'**
+  String get supportCardTitle;
+
+  /// No description provided for @supportCardCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'Iran only: Iranian bank cards on the Shetab network. It cannot be paid from outside Iran; use the cryptocurrency option instead.'**
+  String get supportCardCountries;
+
+  /// No description provided for @supportCardNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get supportCardNumberLabel;
+
+  /// No description provided for @supportCryptoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'USDT (Tether) cryptocurrency'**
+  String get supportCryptoTitle;
+
+  /// No description provided for @supportCryptoCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'All countries: from anywhere a crypto wallet or exchange is available, with no bank card needed.'**
+  String get supportCryptoCountries;
+
+  /// No description provided for @supportCryptoNetworkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get supportCryptoNetworkLabel;
+
+  /// No description provided for @supportCryptoNetworkValue.
+  ///
+  /// In en, this message translates to:
+  /// **'BEP20 (BNB Smart Chain, also called BSC)'**
+  String get supportCryptoNetworkValue;
+
+  /// No description provided for @supportCryptoAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet address'**
+  String get supportCryptoAddressLabel;
+
+  /// No description provided for @supportCryptoWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Send only USDT over the BEP20 network. Sending another coin, or using another network, to this address loses the money.'**
+  String get supportCryptoWarning;
+
+  /// No description provided for @supportCheckNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before paying, compare the number or address with the project\'s official page on GitHub. Thank you for your support.'**
+  String get supportCheckNote;
+
+  /// No description provided for @projectLicenceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is released under the MIT licence: you may use, change and share it freely.'**
+  String get projectLicenceNote;
 }
 
 class _AppLocalizationsDelegate

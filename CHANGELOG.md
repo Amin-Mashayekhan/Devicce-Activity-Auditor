@@ -20,6 +20,9 @@ app keeps only the Kotlin and C++ that its platforms need.
   Waiting times after wrong tries, automatic lock when the app is out of
   sight. A forgotten PIN can only be answered by deleting everything.
 - A disclosure at first start; capture never starts by itself.
+- A "Developer, contact and support" page in Settings: the developer's
+  name, GitHub, Telegram, e-mail and mobile, and two ways to support the
+  project, each with a copy button. Nothing on it opens a link.
 - Application id `app.ayna` on every platform.
 - Android 14 and later offer only the whole screen when capture starts. Choosing
   "a single app" used to bring that app to the front and the capture then

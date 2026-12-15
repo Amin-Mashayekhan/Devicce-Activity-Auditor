@@ -56,6 +56,16 @@ The owner confirmed the name Ayna and chose the id `app.ayna`, now on
 Android (namespace, applicationId, Kotlin package `app.ayna`, the capture
 service's intent actions), Linux, macOS and in Windows' version
 information. The developer's details come from the owner's project Salaat
+(github.com/Amin-Mashayekhan/Salaat-Aviny-Prayer-Times): its `ProjectInfo`
+file was copied, not retyped, and the README's values were compared with
+Salaat's README. Settings has a new page, "Developer, contact and support"
+(`features/about/`), that shows and copies them; it opens no link, so it
+needs no plugin. Its texts in Persian and Arabic are Salaat's, except two
+that said the app is free (Ayna's price is not decided). Tests: the page
+shows every value and copies the card number without spaces; Persian shows
+the Persian name; the layout sweep opens it in three languages, six sizes;
+the values have the expected shapes. The README, site footer, privacy
+policy and store listings name the developer and the contact e-mail.
 Not yet run end to end under the new id. Of the runs on 2026-12-14 that
 installed `app.ayna`, most stopped at Android's notification question,
 which nobody answered in time (the test now waits 10 minutes for it). One

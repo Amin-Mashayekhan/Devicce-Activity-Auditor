@@ -5,8 +5,8 @@
 > any country's law.
 
 Effective date: `[OWNER: date]`
-Provider: `[OWNER: legal name and address]`
-Contact: `[OWNER: contact email]`
+Provider: Mohammad Amin Mashayekhan, `[OWNER: address]`
+Contact: amin.mashayekhan@gmail.com
 
 ## In short
 

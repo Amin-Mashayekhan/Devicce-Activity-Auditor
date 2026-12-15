@@ -834,4 +834,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String sizeGb(String value) {
     return '$value GB';
   }
+
+  @override
+  String get projectOpenTitle => 'Developer, contact and support';
+
+  @override
+  String get projectOpenHelp =>
+      'Who makes Ayna, how to reach them, and how to support it.';
+
+  @override
+  String get projectScreenTitle => 'Developer and support';
+
+  @override
+  String get projectAuthorTitle => 'About the developer';
+
+  @override
+  String get projectAuthorIntro =>
+      'Ayna is made and maintained by an independent developer. Get in touch to report a problem, suggest something or work together.';
+
+  @override
+  String get projectContactName => 'Name';
+
+  @override
+  String get projectContactGithub => 'GitHub';
+
+  @override
+  String get projectContactTelegram => 'Telegram';
+
+  @override
+  String get projectContactEmail => 'Email';
+
+  @override
+  String get projectContactPhone => 'Mobile';
+
+  @override
+  String get projectPhoneNote =>
+      'Calls and text messages only from Iran. From outside Iran, please use Telegram.';
+
+  @override
+  String get projectCopy => 'Copy';
+
+  @override
+  String get projectCopied => 'Copied.';
+
+  @override
+  String get projectCopyFailed => 'Could not copy.';
+
+  @override
+  String get supportTitle => 'Support the project';
+
+  @override
+  String get supportIntro =>
+      'If Ayna is useful to you and you would like to help it keep growing, you can use one of the ways below. Support is entirely optional and any amount is appreciated.';
+
+  @override
+  String get supportAvailableIn => 'Can be used in:';
+
+  @override
+  String get supportCardTitle => 'Iranian bank card';
+
+  @override
+  String get supportCardCountries =>
+      'Iran only: Iranian bank cards on the Shetab network. It cannot be paid from outside Iran; use the cryptocurrency option instead.';
+
+  @override
+  String get supportCardNumberLabel => 'Card number';
+
+  @override
+  String get supportCryptoTitle => 'USDT (Tether) cryptocurrency';
+
+  @override
+  String get supportCryptoCountries =>
+      'All countries: from anywhere a crypto wallet or exchange is available, with no bank card needed.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'Network';
+
+  @override
+  String get supportCryptoNetworkValue =>
+      'BEP20 (BNB Smart Chain, also called BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'Wallet address';
+
+  @override
+  String get supportCryptoWarning =>
+      'Send only USDT over the BEP20 network. Sending another coin, or using another network, to this address loses the money.';
+
+  @override
+  String get supportCheckNote =>
+      'Before paying, compare the number or address with the project\'s official page on GitHub. Thank you for your support.';
+
+  @override
+  String get projectLicenceNote =>
+      'This app is released under the MIT licence: you may use, change and share it freely.';
 }

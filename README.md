@@ -116,3 +116,57 @@ domains. Both are the owner's to do. The same list, step by step
 and in Persian: `docs/owner-steps-fa.md`.
 
 The app speaks English, Arabic and Persian.
+
+## Support the project
+
+If Ayna is useful to you and you would like to help it keep growing, you can
+give in one of these ways. Support is entirely optional. Copy the number or
+address from here or from the app (Settings, then "Developer, contact and
+support"), and only from there.
+
+| Way | Where it works |
+|---|---|
+| Iranian bank card | **Iran only** (Iranian bank cards on the Shetab network) |
+| USDT (Tether) on the **BEP20 (BNB Smart Chain)** network | **All countries**, wherever a crypto wallet or exchange is available |
+
+**Iranian bank card number** (6219 8618 3801 9973):
+
+```
+6219861838019973
+```
+
+**USDT address, BEP20 (BNB Smart Chain) network only:**
+
+```
+0x4319c7ad3dd5099d93f8128b68494486b01bede1
+```
+
+Send only USDT over the BEP20 network to that address. Another coin, or
+another network, loses the money.
+
+## Author
+
+Mohammad Amin Mashayekhan (محمد امین مشایخان)
+
+| Way | Contact |
+|---|---|
+| GitHub | [Amin-Mashayekhan](https://github.com/Amin-Mashayekhan) |
+| Telegram | [@Amin_NiceDesign](https://t.me/Amin_NiceDesign) (the way to reach the author from anywhere) |
+
+**E-mail:**
+
+```
+amin.mashayekhan@gmail.com
+```
+
+**Mobile** (calls and text messages **only from Iran**; from outside Iran,
+please use Telegram):
+
+```
++989212887091
+```
+
+The same details, in the app's three languages, are on the app's
+"Developer, contact and support" page; they are kept in one file,
+`packages/auditor_lib/lib/src/features/about/domain/project_info.dart`.
+

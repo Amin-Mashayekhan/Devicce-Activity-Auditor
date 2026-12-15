@@ -152,10 +152,23 @@ void main() {
           await tapText(tester, l10n.actionCancel);
           await tester.pumpAndSettle();
 
-          // The two screens that change the lock.
+          // The developer and support page, opened from settings and read to
+          // its end.
           final navigator = tester.state<NavigatorState>(
             find.byType(Navigator).first,
           );
+          await tapText(tester, l10n.projectOpenTitle);
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.projectScreenTitle), findsOneWidget);
+          await bringIntoView(tester, find.text(l10n.supportCheckNote));
+          expect(
+            tester.getRect(find.text(l10n.supportCheckNote)).top,
+            lessThan(size.height),
+          );
+          navigator.pop();
+          await tester.pumpAndSettle();
+
+          // The two screens that change the lock.
           for (final screen in <Widget>[
             const PinChangeScreen(),
             const PatternSetupScreen(),
